@@ -1,0 +1,129 @@
+{
+  "app": "BigCommerce",
+  "auth": {
+    "type": "api_key",
+    "key_location": "header",
+    "key_name": "X-Auth-Token"
+  },
+  "base_url": "https://api.bigcommerce.com",
+  "variables": {
+    "store_hash": {
+      "type": "string",
+      "required": true,
+      "description": "BigCommerce store hash identifier"
+    }
+  },
+  "objects": {
+    "customers": {
+      "endpoint": "/stores/{store_hash}/v3/customers",
+      "method": "GET",
+      "pagination": {
+        "type": "page_based",
+        "page_param": "page",
+        "limit_param": "limit",
+        "default_limit": 50,
+        "max_limit": 250
+      },
+      "filters": {
+        "email": {
+          "param": "email",
+          "type": "string",
+          "description": "Filter customers by email address"
+        },
+        "company": {
+          "param": "company",
+          "type": "string", 
+          "description": "Filter customers by company name"
+        },
+        "customer_group_id": {
+          "param": "customer_group_id",
+          "type": "integer",
+          "description": "Filter customers by customer group ID"
+        },
+        "date_created": {
+          "param": "date_created",
+          "type": "string",
+          "description": "Filter customers by creation date (ISO 8601 format)"
+        },
+        "date_modified": {
+          "param": "date_modified", 
+          "type": "string",
+          "description": "Filter customers by modification date (ISO 8601 format)"
+        }
+      },
+      "fields": {
+        "id": {
+          "type": "integer",
+          "description": "Unique customer identifier"
+        },
+        "email": {
+          "type": "string",
+          "description": "Customer email address"
+        },
+        "first_name": {
+          "type": "string",
+          "description": "Customer first name"
+        },
+        "last_name": {
+          "type": "string", 
+          "description": "Customer last name"
+        },
+        "company": {
+          "type": "string",
+          "description": "Customer company name"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Customer phone number"
+        },
+        "customer_group_id": {
+          "type": "integer",
+          "description": "ID of the customer group"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Customer notes"
+        },
+        "tax_exempt_category": {
+          "type": "string",
+          "description": "Tax exemption category"
+        },
+        "date_created": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Customer creation timestamp"
+        },
+        "date_modified": {
+          "type": "string",
+          "format": "date-time", 
+          "description": "Customer last modification timestamp"
+        },
+        "accepts_product_review_abandoned_cart_emails": {
+          "type": "boolean",
+          "description": "Customer email preferences for reviews and abandoned carts"
+        },
+        "store_credit_amounts": {
+          "type": "array",
+          "description": "Store credit amounts for the customer"
+        },
+        "addresses": {
+          "type": "array",
+          "description": "Customer addresses"
+        }
+      },
+      "rate_limiting": {
+        "requests_per_second": 400,
+        "burst_limit": 40000
+      }
+    }
+  },
+  "error_handling": {
+    "retry_on_status": [429, 500, 502, 503, 504],
+    "max_retries": 3,
+    "backoff_strategy": "exponential"
+  },
+  "headers": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  }
+}

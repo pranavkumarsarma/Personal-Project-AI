@@ -1,0 +1,2637 @@
+{
+    "type": "shopify",
+    "authDetails": {
+        "authType": "ApiKey",
+        "location": "header",
+        "keyName": "X-Shopify-Access-Token",
+        "prefix": ""
+    },
+    "name": "Shopify",
+    "description": "Integrate with Shopify to access and view your customer information and recent orders easily.",
+    "templateDescription": "<h3>Capabilities<\/h3> <p style='margin-bottom:20px'>The Shopify App integrates Shopify directly into your Hiver inbox, allowing you to access customer and order data without switching platforms.<\/p> <p>Features available:<\/p> <ul> <li>View Shopify records (Recent Orders, Order Line Items, and Customer Profiles) related to email conversations.<\/li> <li> clickable deep links for all connected objects.<\/li> <li>Customize visible objects in App's panel by SM and user roles.<\/li> <li>Configure which fields appear in app cards.<\/li> <\/ul> <p>Coming soon:<\/p> <ul> <li>Edit Shopify order and customer information from within Hiver<\/li>  <li>Search using Order ID from within Hiver<\/li> <li>Sync notes between Hiver and Shopify<\/li> <li>Support for custom fields and custom objects<\/li> <\/ul>",
+    "logo": "https:\/\/cdn.hiverhq.com\/connectors-module\/connectors-icons\/v2\/connector_shopify.svg",
+    "featureKey": "ftr-ci-shopify",
+    "testUrlDetails": null,
+    "apiList": [
+        {
+            "name": "Search Orders by string",
+            "keyName": "search_orders_string",
+            "url": "{{variables.base_url}}\/admin\/api\/2023-10\/graphql.json",
+            "description": "Search orders information",
+            "llmDescription": null,
+            "requestType": "POST",
+            "inputVariables": null,
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": {
+                    "query": "{\n  orders(first: 10, query: \"{{variables.search_string}}\") {\n    edges {\n       node {\n      id\n   name\n        displayFinancialStatus\n      }\n    }\n  }\n}"
+                },
+                "dataValidations": null
+            },
+            "filters": [],
+            "responseStructure": {
+                "customers": []
+            },
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null,
+            "externalResourceCardKey": null
+        },
+        {
+            "name": "Get orders info by gid",
+            "keyName": "get_order_info_by_gid",
+            "url": "{{variables.base_url}}\/admin\/api\/2023-10\/graphql.json",
+            "description": "Get order's information using gid",
+            "llmDescription": null,
+            "requestType": "POST",
+            "inputVariables": null,
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": {
+                    "query": "query getOrder($id: ID!) { order(id: $id) { id name email createdAt subtotalPrice fulfillments { status trackingInfo { number url } } currencyCode updatedAt cancelledAt totalTax totalPrice displayFinancialStatus totalPriceSet { shopMoney { amount currencyCode } } subtotalPriceSet { shopMoney { amount currencyCode } } totalTaxSet { shopMoney { amount currencyCode } } tags customer { id email } shippingAddress { address1 address2 city province country zip name phone } } }",                    "variables": {
+                        "id": "{{variables.externalResourceId}}"
+                    }
+                },
+                "dataValidations": null
+            },
+            "filters": [],
+            "responseStructure": {
+                "customers": []
+            },
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null,
+            "externalResourceCardKey": null
+        },
+        {
+            "name": "Search Customers by string",
+            "keyName": "search_customers_string",
+            "url": "{{variables.base_url}}\/admin\/api\/2023-10\/graphql.json",
+            "description": "Search customers information",
+            "llmDescription": null,
+            "requestType": "POST",
+            "inputVariables": null,
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": {
+                    "query": "{ customers(first: 10, query: \"{{variables.search_string}}\") { edges { node { id displayName email phone state tags createdAt } } } }"
+                },
+                "dataValidations": null
+            },
+            "filters": [],
+            "responseStructure": {
+                "customers": []
+            },
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null,
+            "externalResourceCardKey": null
+        },
+        {
+            "name": "Get customer info by gid",
+            "keyName": "get_customer_info_by_gid",
+            "url": "{{variables.base_url}}\/admin\/api\/2023-10\/graphql.json",
+            "description": "Get customer's information using gid",
+            "llmDescription": null,
+            "requestType": "POST",
+            "inputVariables": null,
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": {
+                    "query": "query getCustomer($id: ID!) { customer(id: $id) { id displayName email phone tags state createdAt updatedAt defaultAddress { address1 city province country zip } } }",
+                    "variables": {
+                        "id": "{{variables.externalResourceId}}"
+                    }
+                },
+                "dataValidations": null
+            },
+            "filters": [],
+            "responseStructure": {
+                "customers": []
+            },
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null,
+            "externalResourceCardKey": null
+        },
+        {
+            "name": "Get customer information",
+            "keyName": "get_customer_information",
+            "url": "{{variables.base_url}}\/admin\/api\/2022-04\/customers\/search.json?query=email:{{variables.sender_email}}",
+            "description": "Get customer information description",
+            "llmDescription": null,
+            "requestType": "GET",
+            "inputVariables": null,
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": [],
+                "dataValidations": null
+            },
+            "filters": [],
+            "responseStructure": {
+                "customers": [
+                    {
+                        "id": 207119551,
+                        "email": "john.doe@example.com",
+                        "first_name": "John",
+                        "last_name": "Doe",
+                        "orders_count": 4,
+                        "total_spent": "300.00"
+                    }
+                ]
+            },
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null,
+            "externalResourceCardKey": null
+        },
+        {
+            "name": "Get recent orders",
+            "keyName": "get_recent_orders",
+            "url": "{{variables.base_url}}\/admin\/api\/2022-04\/orders.json?status=any&email={{variables.sender_email}}",
+            "description": "Get recent orders description",
+            "llmDescription": null,
+            "requestType": "GET",
+            "inputVariables": null,
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": [],
+                "dataValidations": null
+            },
+            "filters": [],
+            "responseStructure": {
+                "orders": [
+                    {
+                        "id": 450789469,
+                        "email": "john.doe@example.com",
+                        "total_price": "199.99",
+                        "created_at": "2022-01-01T00:00:00-05:00",
+                        "line_items": [
+                            {
+                                "name": "Product 1",
+                                "quantity": 1,
+                                "price": "199.99"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null,
+            "externalResourceCardKey": null
+        },
+        {
+            "name": "Get line items",
+            "keyName": "get_line_items",
+            "url": "{{variables.base_url}}\/admin\/api\/2022-04\/orders.json?status=any&&limit=1&order=created_at DESC&email={{variables.sender_email}}",
+            "description": "Get line items in recent order",
+            "llmDescription": null,
+            "requestType": "GET",
+            "inputVariables": null,
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": [],
+                "dataValidations": null
+            },
+            "filters": [],
+            "responseStructure": {
+                "orders": [
+                    {
+                        "id": 6351593701556,
+                        "admin_graphql_api_id": "gid:\/\/shopify\/Order\/6351593701556",
+                        "app_id": 1354745,
+                        "browser_ip": "122.171.22.95",
+                        "buyer_accepts_marketing": false,
+                        "cancel_reason": null,
+                        "cancelled_at": null,
+                        "cart_token": null,
+                        "checkout_id": 35456690651316,
+                        "checkout_token": "a9c9bbbd4abb9fcea86fe434969bd630",
+                        "client_details": {
+                            "accept_language": null,
+                            "browser_height": null,
+                            "browser_ip": "122.171.22.95",
+                            "browser_width": null,
+                            "session_hash": null,
+                            "user_agent": "Mozilla\/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/134.0.0.0 Safari\/537.36"
+                        },
+                        "closed_at": "2025-04-09T06:18:05-04:00",
+                        "company": null,
+                        "confirmation_number": "CRKKYT0UI",
+                        "confirmed": true,
+                        "contact_email": "channelsqa@hiver.space",
+                        "created_at": "2025-04-09T06:17:48-04:00",
+                        "currency": "INR",
+                        "current_subtotal_price": "20.00",
+                        "current_subtotal_price_set": {
+                            "shop_money": {
+                                "amount": "20.00",
+                                "currency_code": "INR"
+                            },
+                            "presentment_money": {
+                                "amount": "20.00",
+                                "currency_code": "INR"
+                            }
+                        },
+                        "current_total_additional_fees_set": null,
+                        "current_total_discounts": "0.00",
+                        "current_total_discounts_set": {
+                            "shop_money": {
+                                "amount": "0.00",
+                                "currency_code": "INR"
+                            },
+                            "presentment_money": {
+                                "amount": "0.00",
+                                "currency_code": "INR"
+                            }
+                        },
+                        "current_total_duties_set": null,
+                        "current_total_price": "21.80",
+                        "current_total_price_set": {
+                            "shop_money": {
+                                "amount": "21.80",
+                                "currency_code": "INR"
+                            },
+                            "presentment_money": {
+                                "amount": "21.80",
+                                "currency_code": "INR"
+                            }
+                        },
+                        "current_total_tax": "1.80",
+                        "current_total_tax_set": {
+                            "shop_money": {
+                                "amount": "1.80",
+                                "currency_code": "INR"
+                            },
+                            "presentment_money": {
+                                "amount": "1.80",
+                                "currency_code": "INR"
+                            }
+                        },
+                        "customer_locale": "en",
+                        "device_id": null,
+                        "discount_codes": [],
+                        "email": "channelsqa@hiver.space",
+                        "estimated_taxes": false,
+                        "financial_status": "paid",
+                        "fulfillment_status": "fulfilled",
+                        "landing_site": null,
+                        "landing_site_ref": null,
+                        "location_id": null,
+                        "merchant_of_record_app_id": null,
+                        "name": "#1028",
+                        "note": "test item",
+                        "note_attributes": [],
+                        "number": 28,
+                        "order_number": 1028,
+                        "order_status_url": "https:\/\/quickstart-a2226ff5.myshopify.com\/65935507636\/orders\/c06f2be76b686350bbe31ca2d2a54b46\/authenticate?key=d81a832c97c14efdb120d02b4afdb14b",
+                        "original_total_additional_fees_set": null,
+                        "original_total_duties_set": null,
+                        "payment_gateway_names": [
+                            "manual"
+                        ],
+                        "phone": "+919840962238",
+                        "po_number": null,
+                        "presentment_currency": "INR",
+                        "processed_at": "2025-04-09T06:17:47-04:00",
+                        "reference": null,
+                        "referring_site": null,
+                        "source_identifier": null,
+                        "source_name": "shopify_draft_order",
+                        "source_url": null,
+                        "subtotal_price": "20.00",
+                        "subtotal_price_set": {
+                            "shop_money": {
+                                "amount": "20.00",
+                                "currency_code": "INR"
+                            },
+                            "presentment_money": {
+                                "amount": "20.00",
+                                "currency_code": "INR"
+                            }
+                        },
+                        "tags": "",
+                        "tax_exempt": false,
+                        "tax_lines": [
+                            {
+                                "price": "1.80",
+                                "rate": 0.09,
+                                "title": "CGST",
+                                "price_set": {
+                                    "shop_money": {
+                                        "amount": "1.80",
+                                        "currency_code": "INR"
+                                    },
+                                    "presentment_money": {
+                                        "amount": "1.80",
+                                        "currency_code": "INR"
+                                    }
+                                },
+                                "channel_liable": false
+                            }
+                        ],
+                        "taxes_included": false,
+                        "test": false,
+                        "token": "c06f2be76b686350bbe31ca2d2a54b46",
+                        "total_discounts": "0.00",
+                        "total_discounts_set": {
+                            "shop_money": {
+                                "amount": "0.00",
+                                "currency_code": "INR"
+                            },
+                            "presentment_money": {
+                                "amount": "0.00",
+                                "currency_code": "INR"
+                            }
+                        },
+                        "total_line_items_price": "20.00",
+                        "total_line_items_price_set": {
+                            "shop_money": {
+                                "amount": "20.00",
+                                "currency_code": "INR"
+                            },
+                            "presentment_money": {
+                                "amount": "20.00",
+                                "currency_code": "INR"
+                            }
+                        },
+                        "total_outstanding": "0.00",
+                        "total_price": "21.80",
+                        "total_price_set": {
+                            "shop_money": {
+                                "amount": "21.80",
+                                "currency_code": "INR"
+                            },
+                            "presentment_money": {
+                                "amount": "21.80",
+                                "currency_code": "INR"
+                            }
+                        },
+                        "total_shipping_price_set": {
+                            "shop_money": {
+                                "amount": "0.00",
+                                "currency_code": "INR"
+                            },
+                            "presentment_money": {
+                                "amount": "0.00",
+                                "currency_code": "INR"
+                            }
+                        },
+                        "total_tax": "1.80",
+                        "total_tax_set": {
+                            "shop_money": {
+                                "amount": "1.80",
+                                "currency_code": "INR"
+                            },
+                            "presentment_money": {
+                                "amount": "1.80",
+                                "currency_code": "INR"
+                            }
+                        },
+                        "total_tip_received": "0.00",
+                        "total_weight": 20,
+                        "updated_at": "2025-04-09T06:18:05-04:00",
+                        "user_id": 87148953780,
+                        "billing_address": {
+                            "first_name": "Channels",
+                            "address1": "",
+                            "phone": null,
+                            "city": "",
+                            "zip": null,
+                            "province": null,
+                            "country": "India",
+                            "last_name": "QA",
+                            "address2": null,
+                            "company": null,
+                            "latitude": null,
+                            "longitude": null,
+                            "name": "Channels QA",
+                            "country_code": "IN",
+                            "province_code": null
+                        },
+                        "customer": {
+                            "id": 7600283877556,
+                            "email": "channelsqa@hiver.space",
+                            "created_at": "2024-11-25T07:12:18-05:00",
+                            "updated_at": "2025-04-09T06:17:48-04:00",
+                            "first_name": "Channels",
+                            "last_name": "QA",
+                            "state": "disabled",
+                            "note": "Have delivered the order.",
+                            "verified_email": true,
+                            "multipass_identifier": null,
+                            "tax_exempt": false,
+                            "phone": "+919840962238",
+                            "email_marketing_consent": {
+                                "state": "not_subscribed",
+                                "opt_in_level": "single_opt_in",
+                                "consent_updated_at": null
+                            },
+                            "sms_marketing_consent": {
+                                "state": "not_subscribed",
+                                "opt_in_level": "single_opt_in",
+                                "consent_updated_at": null,
+                                "consent_collected_from": "SHOPIFY"
+                            },
+                            "tags": "High priority customer",
+                            "currency": "INR",
+                            "tax_exemptions": [],
+                            "admin_graphql_api_id": "gid:\/\/shopify\/Customer\/7600283877556",
+                            "default_address": {
+                                "id": 8806057738420,
+                                "customer_id": 7600283877556,
+                                "first_name": "Channels",
+                                "last_name": "QA",
+                                "company": "",
+                                "address1": "",
+                                "address2": "",
+                                "city": "",
+                                "province": "",
+                                "country": "India",
+                                "zip": "",
+                                "phone": "",
+                                "name": "Channels QA",
+                                "province_code": null,
+                                "country_code": "IN",
+                                "country_name": "India",
+                                "default": true
+                            }
+                        },
+                        "discount_applications": [],
+                        "fulfillments": [
+                            {
+                                "id": 6041399623860,
+                                "admin_graphql_api_id": "gid:\/\/shopify\/Fulfillment\/6041399623860",
+                                "created_at": "2025-04-09T06:18:05-04:00",
+                                "location_id": 72342405300,
+                                "name": "#1028.1",
+                                "order_id": 6351593701556,
+                                "origin_address": [],
+                                "receipt": [],
+                                "service": "manual",
+                                "shipment_status": null,
+                                "status": "success",
+                                "tracking_company": "DHL Express",
+                                "tracking_number": "1234567843",
+                                "tracking_numbers": [
+                                    "1234567843"
+                                ],
+                                "tracking_url": "https:\/\/www.logistics.dhl\/us-en\/home\/tracking.html?tracking-id=1234567843",
+                                "tracking_urls": [
+                                    "https:\/\/www.logistics.dhl\/us-en\/home\/tracking.html?tracking-id=1234567843"
+                                ],
+                                "updated_at": "2025-04-09T06:18:05-04:00",
+                                "line_items": [
+                                    {
+                                        "id": 15404542951604,
+                                        "admin_graphql_api_id": "gid:\/\/shopify\/LineItem\/15404542951604",
+                                        "attributed_staffs": [],
+                                        "current_quantity": 2,
+                                        "fulfillable_quantity": 0,
+                                        "fulfillment_service": "manual",
+                                        "fulfillment_status": "fulfilled",
+                                        "gift_card": false,
+                                        "grams": 10,
+                                        "name": "pen",
+                                        "price": "10.00",
+                                        "price_set": {
+                                            "shop_money": {
+                                                "amount": "10.00",
+                                                "currency_code": "INR"
+                                            },
+                                            "presentment_money": {
+                                                "amount": "10.00",
+                                                "currency_code": "INR"
+                                            }
+                                        },
+                                        "product_exists": false,
+                                        "product_id": null,
+                                        "properties": [],
+                                        "quantity": 2,
+                                        "requires_shipping": true,
+                                        "sku": null,
+                                        "taxable": true,
+                                        "title": "pen",
+                                        "total_discount": "0.00",
+                                        "total_discount_set": {
+                                            "shop_money": {
+                                                "amount": "0.00",
+                                                "currency_code": "INR"
+                                            },
+                                            "presentment_money": {
+                                                "amount": "0.00",
+                                                "currency_code": "INR"
+                                            }
+                                        },
+                                        "variant_id": null,
+                                        "variant_inventory_management": null,
+                                        "variant_title": null,
+                                        "vendor": "",
+                                        "tax_lines": [
+                                            {
+                                                "channel_liable": false,
+                                                "price": "1.80",
+                                                "price_set": {
+                                                    "shop_money": {
+                                                        "amount": "1.80",
+                                                        "currency_code": "INR"
+                                                    },
+                                                    "presentment_money": {
+                                                        "amount": "1.80",
+                                                        "currency_code": "INR"
+                                                    }
+                                                },
+                                                "rate": 0.09,
+                                                "title": "CGST"
+                                            }
+                                        ],
+                                        "duties": [],
+                                        "discount_allocations": []
+                                    }
+                                ]
+                            }
+                        ],
+                        "line_items": [
+                            {
+                                "id": 15404542951604,
+                                "admin_graphql_api_id": "gid:\/\/shopify\/LineItem\/15404542951604",
+                                "attributed_staffs": [],
+                                "current_quantity": 2,
+                                "fulfillable_quantity": 0,
+                                "fulfillment_service": "manual",
+                                "fulfillment_status": "fulfilled",
+                                "gift_card": false,
+                                "grams": 10,
+                                "name": "pen",
+                                "price": "10.00",
+                                "price_set": {
+                                    "shop_money": {
+                                        "amount": "10.00",
+                                        "currency_code": "INR"
+                                    },
+                                    "presentment_money": {
+                                        "amount": "10.00",
+                                        "currency_code": "INR"
+                                    }
+                                },
+                                "product_exists": false,
+                                "product_id": null,
+                                "properties": [],
+                                "quantity": 2,
+                                "requires_shipping": true,
+                                "sku": null,
+                                "taxable": true,
+                                "title": "pen",
+                                "total_discount": "0.00",
+                                "total_discount_set": {
+                                    "shop_money": {
+                                        "amount": "0.00",
+                                        "currency_code": "INR"
+                                    },
+                                    "presentment_money": {
+                                        "amount": "0.00",
+                                        "currency_code": "INR"
+                                    }
+                                },
+                                "variant_id": null,
+                                "variant_inventory_management": null,
+                                "variant_title": null,
+                                "vendor": "",
+                                "tax_lines": [
+                                    {
+                                        "channel_liable": false,
+                                        "price": "1.80",
+                                        "price_set": {
+                                            "shop_money": {
+                                                "amount": "1.80",
+                                                "currency_code": "INR"
+                                            },
+                                            "presentment_money": {
+                                                "amount": "1.80",
+                                                "currency_code": "INR"
+                                            }
+                                        },
+                                        "rate": 0.09,
+                                        "title": "CGST"
+                                    }
+                                ],
+                                "duties": [],
+                                "discount_allocations": []
+                            }
+                        ],
+                        "payment_terms": null,
+                        "refunds": [],
+                        "shipping_address": {
+                            "first_name": "Channels",
+                            "address1": "",
+                            "phone": null,
+                            "city": "",
+                            "zip": null,
+                            "province": null,
+                            "country": "India",
+                            "last_name": "QA",
+                            "address2": null,
+                            "company": null,
+                            "latitude": null,
+                            "longitude": null,
+                            "name": "Channels QA",
+                            "country_code": "IN",
+                            "province_code": null
+                        },
+                        "shipping_lines": []
+                    }
+                ]
+            },
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null,
+            "externalResourceCardKey": null
+        },
+        {
+            "name": "Get customer by id",
+            "keyName": "get_customer_by_id",
+            "url": "{{variables.base_url}}\/admin\/api\/2022-04\/customers\/{{variables.externalResourceId}}.json",
+            "description": "Get customer information based on id",
+            "requestType": "GET",
+            "inputVariables": null,
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": [],
+                "dataValidations": null
+            },
+            "responseStructure": {
+                "customer": [
+                    {
+                        "id": 207119551,
+                        "email": "john.doe@example.com",
+                        "created_at": "2024-12-05T02:39:09-05:00",
+                        "updated_at": "2024-12-24T04:35:50-05:00",
+                        "first_name": "Titans"
+                    }
+                ]
+            },
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null
+        },
+        {
+            "name": "Get order by id",
+            "keyName": "get_order_by_id",
+            "url": "{{variables.base_url}}\/admin\/api\/2022-04\/orders\/{{variables.externalResourceId}}.json",
+            "description": "Get order information based on order id",
+            "requestType": "GET",
+            "inputVariables": null,
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": [],
+                "dataValidations": null
+            },
+            "responseStructure": {
+                "order": [
+                    {
+                            "id": 6351593701556,
+                            "admin_graphql_api_id": "gid://shopify/Order/6351593701556",
+                            "app_id": 1354745,
+                            "browser_ip": "122.171.22.95",
+                            "buyer_accepts_marketing": false,
+                            "cancel_reason": null
+                    }
+                ]
+            },
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null
+        },
+        {
+            "name": "Update recent orders",
+            "keyName": "update_recent_orders",
+            "url": "{{variables.base_url}}\/admin\/api\/2022-04\/orders/{{variables.external_resource_id}}.json",
+            "description": "Update recent order details",
+            "requestType": "PUT",
+            "inputVariables": null,
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": {
+                    "order":{
+                        "email": "{{variables.email}}",
+                        "phone": "{{variables.phone}}",
+                        "tags": "{{variables.tags}}"
+                    }
+                   
+                },
+                "dataValidations": {
+                    "body": {
+                        "phone": {
+                            "data_type": "str",
+                            "nullable": true,
+                            "type": "str"
+                        },
+                        "email": {
+                            "data_type": "str",
+                            "nullable": true,
+                            "type": "str"
+                        },
+                        "tags": {
+                            "data_type": "str",
+                            "nullable": true,
+                            "type": "str"
+                        }
+
+                    }
+                }
+            },
+            "responseStructure": {}
+        },
+        {
+            "name": "Update customer information",
+            "keyName": "update_customer_information",
+            "url": "{{variables.base_url}}\/admin\/api\/2022-04\/customers/{{variables.external_resource_id}}.json",
+            "description": "Update customer details",
+            "requestType": "PUT",
+            "inputVariables": null,
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": {
+                    "customer":{
+                        "first_name": "{{variables.first_name}}",
+                        "last_name": "{{variables.last_name}}",
+                        "email": "{{variables.email}}",
+                        "phone": "{{variables.phone}}",
+                        "tags": "{{variables.tags}}",
+                        "note": "{{variables.note}}"
+                    }
+                   
+                },
+                "dataValidations": {
+                    "body": {
+                        "first_name": {
+                            "data_type": "str",
+                            "nullable": true,
+                            "type": "str"
+                        },
+                        "last_name": {
+                            "data_type": "str",
+                            "nullable": true,
+                            "type": "str"
+                        },
+                        "email": {
+                            "data_type": "str",
+                            "nullable": true,
+                            "type": "str"
+                        },
+                        "phone": {
+                            "data_type": "str",
+                            "nullable": true,
+                            "type": "str"
+                        },
+                        "tags": {
+                            "data_type": "str",
+                            "nullable": true,
+                            "type": "str"
+                        },
+                        "notes": {
+                            "data_type": "str",
+                            "nullable": true,
+                            "type": "str"
+                        }
+                    }
+                }
+            },
+            "responseStructure": {}
+        }
+    ],
+    "integrationPanel": {
+        "position": "main",
+        "cards": [
+            {
+                "key": "recent_order_list",
+                "title": "Recent order list",
+                "cardCategory": null,
+                "keyName": null,
+                "priority": 1,
+                "type": "flat_with_list",
+                "arrayPath": "response.orders",
+                "apiChaining": null,
+                "outputMaps": {
+                    "list_details": {
+                        "get_recent_orders": [
+                            {
+                                "key": "order_number",
+                                "label": "Order name",
+                                "placeholderValue": "{{item.name}}",
+                                "type": null,
+                                "priority": 1,
+                                "deepLink": "https:\/\/admin.shopify.com\/store\/{{shop_name}}\/orders\/{{object_id}}",
+                                "objectPlaceholder": "{{item.id}}",
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "order_status",
+                                "label": "Order Status",
+                                "placeholderValue": "{{item.financial_status}} - {{item.fulfillment_status}}",
+                                "type": null,
+                                "priority": 2,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "tracking_number",
+                                "label": "Tracking number",
+                                "placeholderValue": "{{item.fulfillments[0].tracking_number}}",
+                                "type": null,
+                                "priority": 3,
+                                "deepLink": "{{object_id}}",
+                                "objectPlaceholder": "{{item.fulfillments[0].tracking_url}}",
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "shipping_address",
+                                "label": "Shipping Address",
+                                "placeholderValue": "{{item.shipping_address.address1}}, {{item.shipping_address.city}}, {{item.shipping_address.province}}, {{item.shipping_address.country}} - {{item.shipping_address.zip}}",
+                                "type": null,
+                                "priority": 4,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "email",
+                                "label": "Email",
+                                "placeholderValue": "{{item.customer.email}}",
+                                "type": null,
+                                "priority": 5,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "customer_id",
+                                "label": "Customer ID",
+                                "placeholderValue": "{{item.customer.id}}",
+                                "type": null,
+                                "priority": 6,
+                                "deepLink": "https:\/\/admin.shopify.com\/store\/{{shop_name}}\/customers\/{{object_id}}",
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "total_price",
+                                "label": "Total Price",
+                                "placeholderValue": "{{item.total_price}}",
+                                "type": null,
+                                "priority": 7,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "subtotal",
+                                "label": "Subtotal",
+                                "placeholderValue": "{{item.subtotal_price}}",
+                                "type": null,
+                                "priority": 8,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "total_tax",
+                                "label": "Total Tax",
+                                "placeholderValue": "{{item.total_tax}}",
+                                "type": null,
+                                "priority": 9,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "currency",
+                                "label": "Currency",
+                                "placeholderValue": "{{item.currency}}",
+                                "type": null,
+                                "priority": 10,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "payment_status",
+                                "label": "Payment Status",
+                                "placeholderValue": "{{item.financial_status}}",
+                                "type": null,
+                                "priority": 11,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "fulfillment_status",
+                                "label": "Fulfillment Status",
+                                "placeholderValue": "{{item.fulfillment_status}}",
+                                "type": null,
+                                "priority": 12,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "financial_status",
+                                "label": "Financial Status",
+                                "placeholderValue": "{{item.financial_status}}",
+                                "type": null,
+                                "priority": 13,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "created_at",
+                                "label": "Created At",
+                                "placeholderValue": "{{item.created_at}}",
+                                "type": null,
+                                "priority": 14,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "updated_at",
+                                "label": "Updated At",
+                                "placeholderValue": "{{item.updated_at}}",
+                                "type": null,
+                                "priority": 15,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "cancelled_at",
+                                "label": "Cancelled At",
+                                "placeholderValue": "{{item.cancelled_at}}",
+                                "type": null,
+                                "priority": 16,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "tags",
+                                "label": "Tags",
+                                "placeholderValue": "{{item.tags}}",
+                                "type": null,
+                                "priority": 17,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            }
+                        ]
+                    }
+                },
+                "customFields": {
+                    "array_path": null,
+                    "api_chaining": null,
+                    "filters": null,
+                    "output_maps": null
+                },
+                "isCardNew": false,
+                "externalReferenceRequired": false,
+                "externalResourceReference": {
+                    "flat": null,
+                    "list": {
+                        "get_recent_orders": "{{ item.id }}"
+                    }
+                }
+            },
+            {
+                "key": "customer_info",
+                "title": "Customer info",
+                "cardCategory": null,
+                "keyName": null,
+                "priority": 4,
+                "type": "flat",
+                "arrayPath": null,
+                "apiChaining": null,
+                "outputMaps": {
+                    "flat_details": {
+                        "get_customer_information": [
+                            {
+                                "key": "first_name",
+                                "label": "First Name",
+                                "placeholderValue": "{{response.customers[0].first_name}}",
+                                "type": null,
+                                "priority": 1,
+                                "deepLink": "https:\/\/admin.shopify.com\/store\/{{shop_name}}\/customers\/{{object_id}}",
+                                "objectPlaceholder": "{{response.customers[0].id}}",
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "last_name",
+                                "label": "Last Name",
+                                "placeholderValue": "{{response.customers[0].last_name}}",
+                                "type": null,
+                                "priority": 2,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "last_order_id",
+                                "label": "Last Order name",
+                                "placeholderValue": "{{response.customers[0].last_order_name}}",
+                                "type": null,
+                                "priority": 3,
+                                "deepLink": "https:\/\/admin.shopify.com\/store\/{{shop_name}}\/orders\/{{object_id}}",
+                                "objectPlaceholder": "{{response.customers[0].last_order_id}}",
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "total_orders",
+                                "label": "Total Orders",
+                                "placeholderValue": "{{response.customers[0].orders_count}}",
+                                "type": null,
+                                "priority": 4,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "total_spent",
+                                "label": "Total Spent",
+                                "placeholderValue": "{{response.customers[0].total_spent}}",
+                                "type": null,
+                                "priority": 5,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "currency",
+                                "label": "Currency",
+                                "placeholderValue": "{{response.customers[0].currency}}",
+                                "type": null,
+                                "priority": 6,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "email",
+                                "label": "Email",
+                                "placeholderValue": "{{response.customers[0].email}}",
+                                "type": null,
+                                "priority": 7,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "phone",
+                                "label": "Phone",
+                                "placeholderValue": "{{response.customers[0].phone}}",
+                                "type": null,
+                                "priority": 8,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "verified_email",
+                                "label": "Verified Email",
+                                "placeholderValue": "{{response.customers[0].verified_email}}",
+                                "type": null,
+                                "priority": 9,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "tax_exempt",
+                                "label": "Tax Exempt",
+                                "placeholderValue": "{{response.customers[0].tax_exempt}}",
+                                "type": null,
+                                "priority": 10,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "tags",
+                                "label": "Tags",
+                                "placeholderValue": "{{response.customers[0].tags}}",
+                                "type": null,
+                                "priority": 11,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "note",
+                                "label": "Note",
+                                "placeholderValue": "{{response.customers[0].note}}",
+                                "type": null,
+                                "priority": 12,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "created_at",
+                                "label": "Created At",
+                                "placeholderValue": "{{response.customers[0].created_at}}",
+                                "type": null,
+                                "priority": 13,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "updated_at",
+                                "label": "Updated At",
+                                "placeholderValue": "{{response.customers[0].updated_at}}",
+                                "type": null,
+                                "priority": 14,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            }
+                        ]
+                    }
+                },
+                "customFields": {
+                    "array_path": null,
+                    "api_chaining": null,
+                    "filters": null,
+                    "output_maps": null
+                },
+                "isCardNew": false,
+                "externalReferenceRequired": false,
+                "externalResourceReference": {
+                    "flat": {
+                        "get_customer_information": "{{ response.customers[0].id }}"
+                    },
+                    "list": null
+                }
+            },
+            {
+                "key": "orders_info",
+                "title": "Orders info",
+                "cardCategory": null,
+                "keyName": null,
+                "priority": 2,
+                "type": "flat_with_list",
+                "arrayPath": "response.orders",
+                "apiChaining": null,
+                "outputMaps": {
+                    "list_details": {
+                        "get_recent_orders": [
+                            {
+                                "key": "order_number",
+                                "label": "Order name",
+                                "placeholderValue": "{{item.name}}",
+                                "type": null,
+                                "priority": 1,
+                                "deepLink": "https:\/\/admin.shopify.com\/store\/{{shop_name}}\/orders\/{{object_id}}",
+                                "objectPlaceholder": "{{item.id}}",
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "order_status",
+                                "label": "Order Status",
+                                "placeholderValue": "{{item.financial_status}} - {{item.fulfillment_status}}",
+                                "type": null,
+                                "priority": 2,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "tracking_number",
+                                "label": "Tracking number",
+                                "placeholderValue": "{{item.fulfillments[0].tracking_number}}",
+                                "type": null,
+                                "priority": 3,
+                                "deepLink": "{{object_id}}",
+                                "objectPlaceholder": "{{item.fulfillments[0].tracking_url}}",
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "shipping_address",
+                                "label": "Shipping Address",
+                                "placeholderValue": "{{item.shipping_address.address1}}, {{item.shipping_address.city}}, {{item.shipping_address.province}}, {{item.shipping_address.country}} - {{item.shipping_address.zip}}",
+                                "type": null,
+                                "priority": 4,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "email",
+                                "label": "Email",
+                                "placeholderValue": "{{item.customer.email}}",
+                                "type": null,
+                                "priority": 5,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "customer_id",
+                                "label": "Customer ID",
+                                "placeholderValue": "{{item.customer.id}}",
+                                "type": null,
+                                "priority": 6,
+                                "deepLink": "https:\/\/admin.shopify.com\/store\/{{shop_name}}\/customers\/{{object_id}}",
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "total_price",
+                                "label": "Total Price",
+                                "placeholderValue": "{{item.total_price}}",
+                                "type": null,
+                                "priority": 7,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "subtotal",
+                                "label": "Subtotal",
+                                "placeholderValue": "{{item.subtotal_price}}",
+                                "type": null,
+                                "priority": 8,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "total_tax",
+                                "label": "Total Tax",
+                                "placeholderValue": "{{item.total_tax}}",
+                                "type": null,
+                                "priority": 9,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "currency",
+                                "label": "Currency",
+                                "placeholderValue": "{{item.currency}}",
+                                "type": null,
+                                "priority": 10,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "payment_status",
+                                "label": "Payment Status",
+                                "placeholderValue": "{{item.financial_status}}",
+                                "type": null,
+                                "priority": 11,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "fulfillment_status",
+                                "label": "Fulfillment Status",
+                                "placeholderValue": "{{item.fulfillment_status}}",
+                                "type": null,
+                                "priority": 12,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "financial_status",
+                                "label": "Financial Status",
+                                "placeholderValue": "{{item.financial_status}}",
+                                "type": null,
+                                "priority": 13,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "created_at",
+                                "label": "Created At",
+                                "placeholderValue": "{{item.created_at}}",
+                                "type": null,
+                                "priority": 14,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "updated_at",
+                                "label": "Updated At",
+                                "placeholderValue": "{{item.updated_at}}",
+                                "type": null,
+                                "priority": 15,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "cancelled_at",
+                                "label": "Cancelled At",
+                                "placeholderValue": "{{item.cancelled_at}}",
+                                "type": null,
+                                "priority": 16,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "tags",
+                                "label": "Tags",
+                                "placeholderValue": "{{item.tags}}",
+                                "type": null,
+                                "priority": 17,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            }
+                        ]
+                    }
+                },
+                "customFields": {
+                    "array_path": null,
+                    "api_chaining": null,
+                    "filters": null,
+                    "output_maps": null
+                },
+                "isCardNew": false,
+                "externalReferenceRequired": false,
+                "externalResourceReference": {
+                    "flat": null,
+                    "list": {
+                        "get_recent_orders": "{{ item.id }}"
+                    }
+                }
+            },
+            {
+                "key": "line_item_details",
+                "title": "Line item details",
+                "cardCategory": null,
+                "keyName": null,
+                "priority": 3,
+                "type": "flat_with_list",
+                "arrayPath": "response.orders.0.line_items",
+                "apiChaining": null,
+                "outputMaps": {
+                    "list_details": {
+                        "get_line_items": [
+                            {
+                                "key": "line_item_name",
+                                "label": "Line item name",
+                                "placeholderValue": "{{item.name}}",
+                                "type": null,
+                                "priority": 1,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "title",
+                                "label": "Title",
+                                "placeholderValue": "{{item.title}}",
+                                "type": null,
+                                "priority": 2,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "variant_title",
+                                "label": "Variant title",
+                                "placeholderValue": "{{item.variant_title}}",
+                                "type": null,
+                                "priority": 3,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "sku",
+                                "label": "SKU",
+                                "placeholderValue": "{{item.sku}}",
+                                "type": null,
+                                "priority": 4,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "quantity",
+                                "label": "Quantity",
+                                "placeholderValue": "{{item.quantity}}",
+                                "type": null,
+                                "priority": 5,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "price",
+                                "label": "Price",
+                                "placeholderValue": "{{item.price_set.presentment_money.amount}} {{item.price_set.presentment_money.currency_code}}",
+                                "type": null,
+                                "priority": 6,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "tax",
+                                "label": "Tax",
+                                "placeholderValue": "{{item.tax_lines[0].price}} {{item.tax_lines[0].title}}",
+                                "type": null,
+                                "priority": 7,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "total_weight",
+                                "label": "Total weight",
+                                "placeholderValue": "{{item.total_weight}}",
+                                "type": null,
+                                "priority": 8,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "total_discount",
+                                "label": "Total discount",
+                                "placeholderValue": "{{item.total_discount}}",
+                                "type": null,
+                                "priority": 9,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "requires_shipping",
+                                "label": "Requires shipping",
+                                "placeholderValue": "{{item.requires_shipping}}",
+                                "type": null,
+                                "priority": 10,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "taxable",
+                                "label": "Taxable",
+                                "placeholderValue": "{{item.taxable}}",
+                                "type": null,
+                                "priority": 11,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "fulfillment_service",
+                                "label": "Fulfillment service",
+                                "placeholderValue": "{{item.fulfillment_service}}",
+                                "type": null,
+                                "priority": 12,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "fulfillment_status",
+                                "label": "Fulfillment status",
+                                "placeholderValue": "{{item.fulfillment_status}}",
+                                "type": null,
+                                "priority": 13,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "product_id",
+                                "label": "Product id",
+                                "placeholderValue": "{{item.product_id}}",
+                                "type": null,
+                                "priority": 14,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "variant_id",
+                                "label": "Variant id",
+                                "placeholderValue": "{{item.variant_id}}",
+                                "type": null,
+                                "priority": 15,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            }
+                        ]
+                    }
+                },
+                "customFields": {
+                    "array_path": null,
+                    "api_chaining": null,
+                    "filters": null,
+                    "output_maps": null
+                },
+                "isCardNew": false,
+                "externalReferenceRequired": false,
+                "externalResourceReference": null
+            },
+            {
+                "key": "order_info_(by_id)",
+                "title": "Orders info (by id)",
+                "cardCategory": "search_and_link",
+                "keyName": null,
+                "priority": 0,
+                "type": "flat",
+                "arrayPath": null,
+                "apiChaining": null,
+                "outputMaps": {
+                    "flat_details": {
+                        "get_order_info_by_gid": [
+                            {
+                                "key": "order_number",
+                                "label": "Order name",
+                                "placeholderValue": "{{response.data.order.name}}",
+                                "type": null,
+                                "priority": 1,
+                                "deepLink": "https:\/\/admin.shopify.com\/store\/{{shop_name}}\/orders\/{{object_id}}",
+                                "objectPlaceholder": "{{response.data.order.name}}",
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "order_status",
+                                "label": "Order Status",
+                                "placeholderValue": "{{response.data.order.displayFinancialStatus}} - {{response.data.order.fulfillments.status}}",
+                                "type": null,
+                                "priority": 2,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "tracking_number",
+                                "label": "Tracking Number",
+                                "placeholderValue": "{{response.data.order.fulfillments[0].trackingInfo[0].number}}",
+                                "type": null,
+                                "priority": 3,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "shipping_address",
+                                "label": "Shipping Address",
+                                "placeholderValue": "{{response.data.order.shippingAddress.name}}, {{response.data.order.shippingAddress.address1}}, {{response.data.order.shippingAddress.address2}}, {{response.data.order.shippingAddress.city}}, {{response.data.order.shippingAddress.province}}, {{response.data.order.shippingAddress.country}} - {{response.data.order.shippingAddress.zip}}",
+                                "type": null,
+                                "priority": 4,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "customer_email",
+                                "label": "Customer Email",
+                                "placeholderValue": "{{response.data.order.customer.email}}",
+                                "type": null,
+                                "priority": 5,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "total_price",
+                                "label": "Total Price",
+                                "placeholderValue": "{{response.data.order.totalPrice}}",
+                                "type": null,
+                                "priority": 6,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "subtotal",
+                                "label": "Subtotal",
+                                "placeholderValue": "{{response.data.order.subtotalPrice}}",
+                                "type": null,
+                                "priority": 7,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "total_tax",
+                                "label": "Total Tax",
+                                "placeholderValue": "{{response.data.order.totalTax}}",
+                                "type": null,
+                                "priority": 8,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "currency",
+                                "label": "Currency",
+                                "placeholderValue": "{{response.data.order.currencyCode}}",
+                                "type": null,
+                                "priority": 9,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "payment_status",
+                                "label": "Payment Status",
+                                "placeholderValue": "{{response.data.order.displayFinancialStatus}}",
+                                "type": null,
+                                "priority": 10,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "fulfillment_status",
+                                "label": "Fulfillment Status",
+                                "placeholderValue": "{{response.data.order.fulfillments.status}}",
+                                "type": null,
+                                "priority": 11,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "financial_status",
+                                "label": "Financial Status",
+                                "placeholderValue": "{{response.data.order.displayFinancialStatus}}",
+                                "type": null,
+                                "priority": 12,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "created_at",
+                                "label": "Created At",
+                                "placeholderValue": "{{response.data.order.createdAt}}",
+                                "type": null,
+                                "priority": 13,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "updated_at",
+                                "label": "Updated At",
+                                "placeholderValue": "{{response.data.order.updatedAt}}",
+                                "type": null,
+                                "priority": 14,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "cancelled_at",
+                                "label": "Cancelled At",
+                                "placeholderValue": "{{response.data.order.cancelledAt}}",
+                                "type": null,
+                                "priority": 15,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "tags",
+                                "label": "Tags",
+                                "placeholderValue": "{{response.data.order.tags}}",
+                                "type": null,
+                                "priority": 16,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            }
+                        ]
+                    }
+                },
+                "customFields": {
+                    "array_path": null,
+                    "api_chaining": null,
+                    "filters": null,
+                    "output_maps": null
+                },
+                "isCardNew": false,
+                "externalReferenceRequired": false,
+                "externalResourceReference": null
+            },
+            {
+                "key": "customer_info_(by_id)",
+                "title": "Customer info (by id)",
+                "cardCategory": "search_and_link",
+                "keyName": null,
+                "priority": 0,
+                "type": "flat",
+                "arrayPath": null,
+                "apiChaining": null,
+                "outputMaps": {
+                    "flat_details": {
+                        "get_customer_info_by_gid": [
+                            {
+                                "key": "display_name",
+                                "label": "Customer Name",
+                                "placeholderValue": "{{response.data.customer.displayName}}",
+                                "type": null,
+                                "priority": 1,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "email",
+                                "label": "Email",
+                                "placeholderValue": "{{response.data.customer.email}}",
+                                "type": null,
+                                "priority": 2,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "phone",
+                                "label": "Phone",
+                                "placeholderValue": "{{response.data.customer.phone}}",
+                                "type": null,
+                                "priority": 3,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "state",
+                                "label": "Customer State",
+                                "placeholderValue": "{{response.data.customer.state}}",
+                                "type": null,
+                                "priority": 4,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "tags",
+                                "label": "Tags",
+                                "placeholderValue": "{{response.data.customer.tags}}",
+                                "type": null,
+                                "priority": 5,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "created_at",
+                                "label": "Created At",
+                                "placeholderValue": "{{response.data.customer.createdAt}}",
+                                "type": null,
+                                "priority": 6,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "updated_at",
+                                "label": "Updated At",
+                                "placeholderValue": "{{response.data.customer.updatedAt}}",
+                                "type": null,
+                                "priority": 7,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "address",
+                                "label": "Default Address",
+                                "placeholderValue": "{{response.data.customer.defaultAddress.address1}}, {{response.data.customer.defaultAddress.city}}, {{response.data.customer.defaultAddress.province}}, {{response.data.customer.defaultAddress.country}}, {{response.data.customer.defaultAddress.zip}}",
+                                "type": null,
+                                "priority": 8,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            }
+                        ]
+                    }
+                },
+                "customFields": {
+                    "array_path": null,
+                    "api_chaining": null,
+                    "filters": null,
+                    "output_maps": null
+                },
+                "isCardNew": false,
+                "externalReferenceRequired": false,
+                "externalResourceReference": null
+            }
+        ],
+        "forms": [
+            {
+                "name": "Search and link Orders in Shopify",
+                "keyName": "search_and_link_orders",
+                "interfaceDetails": {
+                    "args": {
+                        "externalResourceId": "external_resource_id"
+                    },
+                    "pagination": {
+                        "enabled": false,
+                        "arg": null,
+                        "limit": null
+                    },
+                    "id": "get_order_info_by_gid",
+                    "outputVariables": {
+                        "resourceId": "{{ response.id }}"
+                    },
+                    "previousArgs": []
+                },
+                "searchInterfaceDetails": {
+                    "args": [],
+                    "pagination": {
+                        "enabled": false,
+                        "arg": null,
+                        "limit": null
+                    },
+                    "ids": [
+                        "search_orders_string"
+                    ],
+                    "arrayPath": "response.data.orders.edges",
+                    "optionalArgs": [],
+                    "apiChaining": null,
+                    "outputMap": {
+                        "list_details": {
+                            "search_orders_string": [
+                                {
+                                    "key": "external_resource_id",
+                                    "label": "Order id",
+                                    "placeholderValue": "{{item.node.id}}",
+                                    "type": null,
+                                    "priority": 1,
+                                    "deepLink": null,
+                                    "objectPlaceholder": null,
+                                    "enabled": true,
+                                    "isFieldNew": false,
+                                    "isFieldCustom": false
+                                },
+                                {
+                                    "key": "name",
+                                    "label": "Order name",
+                                    "placeholderValue": "{{item.node.name}}",
+                                    "type": null,
+                                    "priority": 2,
+                                    "deepLink": null,
+                                    "objectPlaceholder": null,
+                                    "enabled": true,
+                                    "isFieldNew": false,
+                                    "isFieldCustom": false
+                                },
+                                {
+                                    "key": "extra_info",
+                                    "label": "Display financial status",
+                                    "placeholderValue": "{{item.node.displayFinancialStatus}}",
+                                    "type": null,
+                                    "priority": 3,
+                                    "deepLink": null,
+                                    "objectPlaceholder": null,
+                                    "enabled": true,
+                                    "isFieldNew": false,
+                                    "isFieldCustom": false
+                                }
+                            ]
+                        }
+                    }
+                },
+                "type": "search_and_link",
+                "fieldList": [],
+                "outputMaps": null,
+                "linkingRequired": true,
+                "cardKeyName": "order_info_(by_id)",
+                "availableForAutomation": false,
+                "automationMetadata": null,
+                "searchObject": "Orders"
+            },
+            {
+                "name": "Search and link Customers in Shopify",
+                "keyName": "search_and_link_customers",
+                "interfaceDetails": {
+                    "args": {
+                        "externalResourceId": "external_resource_id"
+                    },
+                    "pagination": {
+                        "enabled": false,
+                        "arg": null,
+                        "limit": null
+                    },
+                    "id": "get_customer_info_by_gid",
+                    "outputVariables": {
+                        "resourceId": "{{ response.id }}"
+                    },
+                    "previousArgs": []
+                },
+                "searchInterfaceDetails": {
+                    "args": [],
+                    "pagination": {
+                        "enabled": false,
+                        "arg": null,
+                        "limit": null
+                    },
+                    "ids": [
+                        "search_customers_string"
+                    ],
+                    "arrayPath": "response.data.customers.edges",
+                    "optionalArgs": [],
+                    "apiChaining": null,
+                    "outputMap": {
+                        "list_details": {
+                            "search_customers_string": [
+                                {
+                                    "key": "external_resource_id",
+                                    "label": "Customer ID",
+                                    "placeholderValue": "{{item.node.id}}",
+                                    "type": null,
+                                    "priority": 1,
+                                    "deepLink": null,
+                                    "objectPlaceholder": null,
+                                    "enabled": true,
+                                    "isFieldNew": false,
+                                    "isFieldCustom": false
+                                },
+                                {
+                                    "key": "name",
+                                    "label": "Customer Name",
+                                    "placeholderValue": "{{item.node.displayName}}",
+                                    "type": null,
+                                    "priority": 2,
+                                    "deepLink": null,
+                                    "objectPlaceholder": null,
+                                    "enabled": true,
+                                    "isFieldNew": false,
+                                    "isFieldCustom": false
+                                },
+                                {
+                                    "key": "email",
+                                    "label": "Email",
+                                    "placeholderValue": "{{item.node.email}}",
+                                    "type": null,
+                                    "priority": 3,
+                                    "deepLink": null,
+                                    "objectPlaceholder": null,
+                                    "enabled": true,
+                                    "isFieldNew": false,
+                                    "isFieldCustom": false
+                                },
+                                {
+                                    "key": "extra_info",
+                                    "label": "Phone",
+                                    "placeholderValue": "{{item.node.phone}}",
+                                    "type": null,
+                                    "priority": 4,
+                                    "deepLink": null,
+                                    "objectPlaceholder": null,
+                                    "enabled": true,
+                                    "isFieldNew": false,
+                                    "isFieldCustom": false
+                                }
+                            ]
+                        }
+                    }
+                },
+                "type": "search_and_link",
+                "fieldList": [],
+                "outputMaps": null,
+                "linkingRequired": true,
+                "cardKeyName": "customer_info_(by_id)",
+                "availableForAutomation": false,
+                "automationMetadata": null,
+                "searchObject": "Customers"
+            },
+            {
+                "name": "Edit Order Info ",
+                "keyName": "edit_order_info",
+                "interfaceDetails": {
+                    "args": {
+                        "tags":"tags",
+                        "email": "email",
+                        "phone": "phone"    
+                    },
+                    "pagination": {
+                        "enabled": false,
+                        "arg": null,
+                        "limit": null
+                    },
+                    "id": "update_recent_orders",
+                    "outputVariables": {
+                        "external_resource_id": "{{response.id}}"
+                    }
+                },
+                "type": "edit",
+                "fieldList": [
+                    {
+                        "key": "tags",
+                        "name": "tags",
+                        "label": "Tags",
+                        "placeholder": "Enter tags",
+                        "type": "text",
+                        "value": "",
+                        "disabled": false,
+                        "priority": 1,
+                        "validations": {
+                            "maxCharacters": 20
+                        },
+                        "interfaceDetails": null,
+                        "meta": []
+                    },
+                    {
+                        "key": "email",
+                        "name": "email",
+                        "label": "Email",
+                        "placeholder": "Enter email",
+                        "type": "text",
+                        "value": "",
+                        "disabled": false,
+                        "priority": 2,
+                        "validations": {
+                            "maxCharacters": 100
+                        },
+                        "interfaceDetails": null,
+                        "meta": []
+                    },
+                    {
+                        "key": "phone",
+                        "name": "phone",
+                        "label": "Phone",
+                        "placeholder": "Enter phone number",
+                        "type": "text",
+                        "value": "",
+                        "disabled": false,
+                        "priority": 3,
+                        "validations": {
+                            "maxCharacters": 20
+                        },
+                        "interfaceDetails": null,
+                        "meta": []
+                    }
+                ],
+                "outputMaps": {
+                    "flat_details": {
+                        "get_order_by_id": [
+                            {
+                                "key": "tags",
+                                "name": "tags",
+                                "placeholderValue": "{{response.order.tags}}",
+                                "placeholderId": null,
+                                "type": null
+                            },
+                            {
+                                "key": "email",
+                                "name": "email",
+                                "placeholderValue": "{{response.order.email}}",
+                                "placeholderId": null,
+                                "type": null
+                            },
+                            {
+                                "key": "phone",
+                                "name": "phone",
+                                "placeholderValue": "{{response.order.phone}}",
+                                "placeholderId": null,
+                                "type": null
+                            }
+                           
+                        ]
+                    }
+                },
+                "linkingRequired": false,
+                "cardKeyName": "orders_info"
+            },
+            {
+                "name": "Edit Recent Order In List",
+                "keyName": "edit_recent_order_in_list",
+                "interfaceDetails": {
+                    "args": {
+                        "tags":"tags",
+                        "email": "email",
+                        "phone": "phone"     
+                    },
+                    "pagination": {
+                        "enabled": false,
+                        "arg": null,
+                        "limit": null
+                    },
+                    "id": "update_recent_orders",
+                    "outputVariables": {
+                        "external_resource_id": "{{response.id}}"
+                    }
+                },
+                "type": "edit",
+                "fieldList": [
+                    {
+                        "key": "tags",
+                        "name": "tags",
+                        "label": "Tags",
+                        "placeholder": "Enter tags",
+                        "type": "text",
+                        "value": "",
+                        "disabled": false,
+                        "priority": 1,
+                        "validations": {
+                            "maxCharacters": 20
+                        },
+                        "interfaceDetails": null,
+                        "meta": []
+                    },
+                    {
+                        "key": "phone",
+                        "name": "phone",
+                        "label": "Phone",
+                        "placeholder": "Enter phone number",
+                        "type": "text",
+                        "value": "",
+                        "disabled": false,
+                        "priority": 3,
+                        "validations": {
+                            "maxCharacters": 20
+                        },
+                        "interfaceDetails": null,
+                        "meta": []
+                    },
+                    {
+                        "key": "email",
+                        "name": "email",
+                        "label": "Email",
+                        "placeholder": "Enter email",
+                        "type": "text",
+                        "value": "",
+                        "disabled": false,
+                        "priority": 2,
+                        "validations": {
+                            "maxCharacters": 100
+                        },
+                        "interfaceDetails": null,
+                        "meta": []
+                    }
+                ],
+                "outputMaps": {
+                    "flat_details": {
+                        "get_order_by_id": [
+                            {
+                                "key": "tags",
+                                "name": "tags",
+                                "placeholderValue": "{{response.order.tags}}",
+                                "placeholderId": null,
+                                "type": null
+                            },
+                            {
+                                "key": "phone",
+                                "name": "phone",
+                                "placeholderValue": "{{response.order.phone}}",
+                                "placeholderId": null,
+                                "type": null
+                            },
+                            {
+                                "key": "email",
+                                "name": "email",
+                                "placeholderValue": "{{response.order.email}}",
+                                "placeholderId": null,
+                                "type": null
+                            }
+                         
+                        ]
+                    }
+                },
+                "linkingRequired": false,
+                "cardKeyName": "recent_order_list"
+            },
+            {
+                "name": "Edit customer information",
+                "keyName": "edit_customer_information",
+                "interfaceDetails": {
+                    "args": {
+                        "first_name": "first_name",
+                        "last_name": "last_name",
+                        "email": "email",
+                        "phone": "phone",
+                        "tags": "tags",
+                        "note": "note"
+
+                    },
+                    "pagination": {
+                        "enabled": false,
+                        "arg": null,
+                        "limit": null
+                    },
+                    "id": "update_customer_information",
+                    "outputVariables": {
+                        "external_resource_id": "{{response.id}}"
+                    }
+                },
+                "type": "edit",
+                "fieldList": [
+                    {
+                        "key": "first_name",
+                        "name": "first_name",
+                        "label": "First name",
+                        "placeholder": "Enter First name",
+                        "type": "text",
+                        "value": "",
+                        "disabled": false,
+                        "priority": 1,
+                        "validations": {
+                            "maxCharacters": 20
+                        },
+                        "interfaceDetails": null,
+                        "meta": []
+                    },
+                    {
+                        "key": "last_name",
+                        "name": "last_name",
+                        "label": "Last name",
+                        "placeholder": "Enter last name",
+                        "type": "text",
+                        "value": "",
+                        "disabled": false,
+                        "priority": 1,
+                        "validations": {
+                            "maxCharacters": 20
+                        },
+                        "interfaceDetails": null,
+                        "meta": []
+                    },
+                    {
+                        "key": "email",
+                        "name": "email",
+                        "label": "Email",
+                        "placeholder": "Enter email",
+                        "type": "text",
+                        "value": "",
+                        "disabled": false,
+                        "priority": 1,
+                        "validations": {
+                            "maxCharacters": 20
+                        },
+                        "interfaceDetails": null,
+                        "meta": []
+                    },
+                    {
+                        "key": "phone",
+                        "name": "phone",
+                        "label": "Phone",
+                        "placeholder": "Enter phone number",
+                        "type": "text",
+                        "value": "",
+                        "disabled": false,
+                        "priority": 1,
+                        "validations": {
+                            "maxCharacters": 20
+                        },
+                        "interfaceDetails": null,
+                        "meta": []
+                    },
+                    {
+                        "key": "tags",
+                        "name": "tags",
+                        "label": "Tags",
+                        "placeholder": "Enter tags",
+                        "type": "text",
+                        "value": "",
+                        "disabled": false,
+                        "priority": 1,
+                        "validations": {
+                            "maxCharacters": 20
+                        },
+                        "interfaceDetails": null,
+                        "meta": []
+                    },
+                    {
+                        "key": "note",
+                        "name": "note",
+                        "label": "Note",
+                        "placeholder": "Enter note",
+                        "type": "text",
+                        "value": "",
+                        "disabled": false,
+                        "priority": 1,
+                        "validations": {
+                            "maxCharacters": 20
+                        },
+                        "interfaceDetails": null,
+                        "meta": []
+                    }
+                ],
+                "outputMaps": {
+                    "flat_details": {
+                        "get_customer_by_id": [
+                            {
+                                "key": "first_name",
+                                "name": "first_name",
+                                "placeholderValue": "{{response.customer.first_name}}",
+                                "placeholderId": null,
+                                "type": null
+                            },
+                            {
+                                "key": "last_name",
+                                "name": "last_name",
+                                "placeholderValue": "{{response.customer.last_name}}",
+                                "placeholderId": null,
+                                "type": null
+                            },
+                            {
+                                "key": "email",
+                                "name": "email",
+                                "placeholderValue": "{{response.customer.email}}",
+                                "placeholderId": null,
+                                "type": null
+                            },
+                            {
+                                "key": "phone",
+                                "name": "phone",
+                                "placeholderValue": "{{response.customer.phone}}",
+                                "placeholderId": null,
+                                "type": null
+                            },
+                            {
+                                "key": "tags",
+                                "name": "tags",
+                                "placeholderValue": "{{response.customer.tags}}",
+                                "placeholderId": null,
+                                "type": null
+                            },
+                            {
+                                "key": "note",
+                                "name": "note",
+                                "placeholderValue": "{{response.customer.note}}",
+                                "placeholderId": null,
+                                "type": null
+                            }
+                        ]
+                    }
+                },
+                "linkingRequired": false,
+                "cardKeyName": "customer_info"
+            }
+        ]
+    },
+    "baseUrlRequired": true,
+    "variablesConfig": [
+        {
+            "type": "text",
+            "name": "baseUrl",
+            "label": "Base URL",
+            "placeholder": "https:\/\/example.com",
+            "toolTipTitle": "Enter the base URL of the API. This will be used as the root URL for all API calls made to the external service.",
+            "isRequired": true
+        },
+        {
+            "type": "text",
+            "name": "shopName",
+            "label": "Shop Name",
+            "placeholder": "My_Store",
+            "toolTipTitle": "Name of your store.",
+            "isRequired": true
+        }
+    ],
+    "version": 8,
+    "reAuthRequired": false,
+    "newCardsAdded": null,
+    "versionUpdates": null,
+    "supportLinks": {
+        "setupGuideVideoLink": null,
+        "setupGuideVideoPreviewImage": null,
+        "helpArticleLink": "https:\/\/help.hiverhq.com\/custom-connectors\/shopify-integration-with-hiver-using-custom-connectors"
+    },
+    "carouselImages": [
+        {
+            "url": "https:\/\/cdn.hiverhq.com\/connectors-module\/assets\/preview-images\/shopify-preview1.png"
+        },
+        {
+            "url": "https:\/\/cdn.hiverhq.com\/connectors-module\/assets\/preview-images\/shopify-preview2.png"
+        },
+        {
+            "url": "https:\/\/cdn.hiverhq.com\/connectors-module\/assets\/preview-images\/shopify-preview3.png"
+        }
+    ],
+    "interpolationFields": {
+        "baseUrl": "https://{{shopName}}.myshopify.com"
+    },
+    "advancedSettingsFields": [
+        "authType",
+        "location",
+        "keyName",
+        "prefix",
+        "baseUrl"
+    ],
+    "redirectUrl": "https:\/\/custom-integrations.hiverapi.com\/public\/v1\/api\/connector\/auth\/callback",
+    "createdBy": 983212,
+    "createdAt": "2024-10-30T07:35:22Z",
+    "updatedBy": 485164,
+    "updatedAt": "2025-04-17T06:04:45Z"
+}

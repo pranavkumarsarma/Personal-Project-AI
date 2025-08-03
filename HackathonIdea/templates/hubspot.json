@@ -1,0 +1,1481 @@
+{
+    "id": "6c260642-7782-42fd-8c53-1a0ef928dc52",
+    "type": "hubspot",
+    "authDetails": {
+        "authType": "Oauth2",
+        "authEndpointUrl": "https:\/\/app.hubspot.com\/oauth\/authorize",
+        "tokenEndpointUrl": "https:\/\/api.hubapi.com\/oauth\/v1\/token",
+        "refreshTokenUrl": "https:\/\/api.hubapi.com\/oauth\/v1\/token",
+        "scopes": "oauth crm.objects.companies.read crm.objects.contacts.read crm.objects.deals.read sales-email-read",
+        "grantType": null,
+        "keyName": "Authorization",
+        "prefix": "Bearer",
+        "metaParams": {
+            "authEndpoint": [],
+            "tokenEndpoint": [],
+            "refreshToken": []
+        }
+    },
+    "name": "HubSpot",
+    "description": "Integrate with HubSpot to access and view your Contacts, Companies, and Deals easily.",
+    "templateDescription": null,
+    "logo": "https:\/\/cdn.hiverhq.com\/connectors-module\/connectors-icons\/v2\/connector_hubspot.svg",
+    "featureKey": "ftr-ci-hubspot",
+    "testUrlDetails": null,
+    "apiList": [
+        {
+            "name": "Get hub id",
+            "keyName": "get_hub_id",
+            "url": "https://api.hubapi.com/integrations/v1/me",
+            "description": "Get hub id",
+            "requestType": "GET",
+            "inputVariables": null,
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": [],
+                "dataValidations": null
+            },
+            "responseStructure": {},
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null
+        },
+        {
+            "name": "Get contact custom fields",
+            "keyName": "get_contact_custom_fields",
+            "url": "https:\/\/api.hubapi.com\/properties\/v1\/contacts\/properties",
+            "description": "Get all custom fields for contacts",
+            "llmDescription": null,
+            "requestType": "GET",
+            "inputVariables": null,
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": [],
+                "dataValidations": null
+            },
+            "filters": {
+                "customFieldFilter": {
+                    "like": null,
+                    "notLike": null,
+                    "equals": null,
+                    "notEquals": {
+                        "path": "",
+                        "on": "key_value",
+                        "keyFilter": "hubspotDefined",
+                        "value": true,
+                        "returnType": "value",
+                        "fetch": "many"
+                    }
+                }
+            },
+            "responseStructure": {
+                "results": [
+                    {
+                        "name": "custom_field_1",
+                        "label": "Custom Field 1",
+                        "type": "string",
+                        "fieldType": "text",
+                        "description": "Custom field description",
+                        "groupName": "contactinformation",
+                        "options": [],
+                        "createdUserId": 123,
+                        "updatedUserId": 123,
+                        "createdAt": "2024-01-01T00:00:00.000Z",
+                        "updatedAt": "2024-01-01T00:00:00.000Z"
+                    }
+                ]
+            },
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null,
+            "externalResourceCardKey": null
+        },
+        {
+            "name": "Deal for contact email",
+            "keyName": "get_deal_owner_automation",
+            "url": "https:\/\/api.hubapi.com\/crm\/v3\/owners\/{{variables.ownerId}}",
+            "description": "Get Deal information based on the Owner ID",
+            "llmDescription": null,
+            "requestType": "GET",
+            "inputVariables": [
+                {
+                    "name": "ownerId",
+                    "sourceType": "api_interface",
+                    "referenceKey": "get_deal_information"
+                }
+            ],
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": [],
+                "dataValidations": null
+            },
+            "filters": [],
+            "responseStructure": {
+                "results": [
+                    {
+                        "id": "51",
+                        "properties": {
+                            "email": "john.doe@example.com",
+                            "firstname": "John",
+                            "lastname": "Doe",
+                            "phone": "123-456-7890"
+                        }
+                    }
+                ]
+            },
+            "availableForAutomation": true,
+            "automationMetadata": {
+                "operations": [
+                    "exists"
+                ],
+                "triggers": [
+                    "new_conversation_inbound"
+                ],
+                "fieldList": [],
+                "automationComparisionFieldPlaceholder": "{{ response.email }}",
+                "responseToAutomations": {
+                    "flatDetails": [
+                        {
+                            "key": "externalResourceId",
+                            "label": "Account Id",
+                            "placeholderValue": "{{ response.id }}"
+                        },
+                        {
+                            "key": "hubspot_deal_owner",
+                            "label": "Hubspot Deal Owner",
+                            "placeholderValue": "{{ response.email }}"
+                        }
+                    ]
+                },
+                "supportedActions": [
+                    {
+                        "typeOfAction": "assign",
+                        "objects": [
+                            {
+                                "key": "hubspot_deal_owner",
+                                "label": "Hubspot Deal Owner"
+                            }
+                        ]
+                    }
+                ],
+                "apiChaining": {
+                    "get_deal_owner_automation": {
+                        "startPoint": "get_contact_information_using_from",
+                        "apiChain": [
+                            {
+                                "apiInterface": "get_contact_information_using_from",
+                                "outputVariables": {
+                                    "contactId": "{{ response.id}}"
+                                },
+                                "nextApi": "get_contact_deals_list"
+                            },
+                            {
+                                "apiInterface": "get_contact_deals_list",
+                                "outputVariables": {
+                                    "dealId": "{{ response.results[0].toObjectId}}"
+                                },
+                                "nextApi": "get_deal_information"
+                            },
+                            {
+                                "apiInterface": "get_deal_information",
+                                "outputVariables": {
+                                    "ownerId": "{{ response.properties.hubspot_owner_id}}"
+                                },
+                                "nextApi": null
+                            }
+                        ]
+                    }
+                }
+            },
+            "responseToAutomations": null,
+            "externalResourceCardKey": null
+        },
+        {
+            "name": "Account for contact email",
+            "keyName": "get_account_owner_automation",
+            "url": "https:\/\/api.hubapi.com\/crm\/v3\/owners\/{{variables.ownerId}}",
+            "description": "Get Account information based on the Owner ID",
+            "llmDescription": null,
+            "requestType": "GET",
+            "inputVariables": [
+                {
+                    "name": "ownerId",
+                    "sourceType": "api_interface",
+                    "referenceKey": "get_company_information"
+                }
+            ],
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": [],
+                "dataValidations": null
+            },
+            "filters": [],
+            "responseStructure": {
+                "results": [
+                    {
+                        "id": "51",
+                        "properties": {
+                            "email": "john.doe@example.com",
+                            "firstname": "John",
+                            "lastname": "Doe",
+                            "phone": "123-456-7890"
+                        }
+                    }
+                ]
+            },
+            "availableForAutomation": true,
+            "automationMetadata": {
+                "operations": [
+                    "exists"
+                ],
+                "triggers": [
+                    "new_conversation_inbound"
+                ],
+                "fieldList": [],
+                "automationComparisionFieldPlaceholder": "{{ response.email }}",
+                "responseToAutomations": {
+                    "flatDetails": [
+                        {
+                            "key": "externalResourceId",
+                            "label": "Account Id",
+                            "placeholderValue": "{{ response.id }}"
+                        },
+                        {
+                            "key": "hubspot_account_owner",
+                            "label": "Hubspot Account Owner",
+                            "placeholderValue": "{{ response.email }}"
+                        }
+                    ]
+                },
+                "supportedActions": [
+                    {
+                        "typeOfAction": "assign",
+                        "objects": [
+                            {
+                                "key": "hubspot_account_owner",
+                                "label": "Hubspot Account Owner"
+                            }
+                        ]
+                    }
+                ],
+                "apiChaining": {
+                    "get_account_owner_automation": {
+                        "startPoint": "get_contact_information_using_from",
+                        "apiChain": [
+                            {
+                                "apiInterface": "get_contact_information_using_from",
+                                "outputVariables": {
+                                    "contactId": "{{ response.id}}"
+                                },
+                                "nextApi": "get_contact_companies_list_v2"
+                            },
+                            {
+                                "apiInterface": "get_contact_companies_list_v2",
+                                "outputVariables": {
+                                    "companyId": "{{ response.results[0].toObjectId }}"
+                                },
+                                "nextApi": "get_company_information"
+                            },
+                            {
+                                "apiInterface": "get_company_information",
+                                "outputVariables": {
+                                    "ownerId": "{{ response.properties.hubspot_owner_id}}"
+                                },
+                                "nextApi": null
+                            }
+                        ]
+                    }
+                }
+            },
+            "responseToAutomations": null,
+            "externalResourceCardKey": null
+        },
+        {
+            "name": "Contact for contact email",
+            "keyName": "get_contact_owner_automation",
+            "url": "https:\/\/api.hubapi.com\/crm\/v3\/owners\/{{variables.ownerId}}",
+            "description": "Get Contact owner information based on the Owner ID",
+            "llmDescription": null,
+            "requestType": "GET",
+            "inputVariables": [
+                {
+                    "name": "ownerId",
+                    "sourceType": "api_interface",
+                    "referenceKey": "get_contact_information_using_from"
+                }
+            ],
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": [],
+                "dataValidations": null
+            },
+            "filters": [],
+            "responseStructure": {
+                "results": [
+                    {
+                        "id": "51",
+                        "properties": {
+                            "email": "john.doe@example.com",
+                            "firstname": "John",
+                            "lastname": "Doe",
+                            "phone": "123-456-7890"
+                        }
+                    }
+                ]
+            },
+            "availableForAutomation": true,
+            "automationMetadata": {
+                "operations": [
+                    "exists"
+                ],
+                "triggers": [
+                    "new_conversation_inbound"
+                ],
+                "fieldList": [],
+                "automationComparisionFieldPlaceholder": "{{ response.email }}",
+                "responseToAutomations": {
+                    "flatDetails": [
+                        {
+                            "key": "externalResourceId",
+                            "label": "Account Id",
+                            "placeholderValue": "{{ response.id }}"
+                        },
+                        {
+                            "key": "hubspot_contact_owner",
+                            "label": "Hubspot Contact Owner",
+                            "placeholderValue": "{{ response.email }}"
+                        }
+                    ]
+                },
+                "supportedActions": [
+                    {
+                        "typeOfAction": "assign",
+                        "objects": [
+                            {
+                                "key": "hubspot_contact_owner",
+                                "label": "Hubspot Contact Owner"
+                            }
+                        ]
+                    }
+                ],
+                "apiChaining": {
+                    "get_contact_owner_automation": {
+                        "startPoint": "get_contact_information_using_from",
+                        "apiChain": [
+                            {
+                                "apiInterface": "get_contact_information_using_from",
+                                "outputVariables": {
+                                    "ownerId": "{{ response.properties.hubspot_owner_id}}"
+                                },
+                                "nextApi": null
+                            }
+                        ]
+                    }
+                }
+            },
+            "responseToAutomations": null,
+            "externalResourceCardKey": null
+        },
+        {
+            "name": "Get contact information using from_email",
+            "keyName": "get_contact_information_using_from",
+            "url": "https:\/\/api.hubapi.com\/crm\/v3\/objects\/contacts\/{{variables.from_email}}?idProperty=email&properties=firstname,lastname,associatedcompanyid,email,hs_lead_status,phone,jobtitle,lifecyclestage,hubspot_owner_id,associatedcompanyid,city,state,country,website,createdate",
+            "description": "Get Contact information based on the sender's email ID",
+            "llmDescription": null,
+            "requestType": "GET",
+            "inputVariables": null,
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": [],
+                "dataValidations": null
+            },
+            "filters": [],
+            "responseStructure": {
+                "results": [
+                    {
+                        "id": "51",
+                        "properties": {
+                            "email": "john.doe@example.com",
+                            "firstname": "John",
+                            "lastname": "Doe",
+                            "phone": "123-456-7890"
+                        }
+                    }
+                ]
+            },
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null,
+            "externalResourceCardKey": null
+        },
+        {
+            "name": "Get contact information",
+            "keyName": "get_contact_information",
+            "url": "https:\/\/api.hubapi.com\/crm\/v3\/objects\/contacts\/{{variables.sender_email}}?idProperty=email&properties=firstname,lastname,associatedcompanyid,email,hs_lead_status,phone,jobtitle,lifecyclestage,hubspot_owner_id,associatedcompanyid,city,state,country,website,createdate,{{variables.custom_fields}}",
+            "description": "Get Contact information based on the sender's email ID",
+            "llmDescription": null,
+            "requestType": "GET",
+            "inputVariables": null,
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": [],
+                "dataValidations": null
+            },
+            "filters": [],
+            "responseStructure": {
+                "results": [
+                    {
+                        "id": "51",
+                        "properties": {
+                            "email": "john.doe@example.com",
+                            "firstname": "John",
+                            "lastname": "Doe",
+                            "phone": "123-456-7890"
+                        }
+                    }
+                ]
+            },
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null,
+            "externalResourceCardKey": null
+        },
+        {
+            "name": "Get contact's associated deals",
+            "keyName": "get_contact_deals_list",
+            "url": "https:\/\/api.hubapi.com\/crm\/v4\/objects\/contacts\/{{variables.contactId}}\/associations\/deals?limit=5",
+            "description": "Get Contact's associated deals information based on contact ID",
+            "llmDescription": null,
+            "requestType": "GET",
+            "inputVariables": [
+                {
+                    "name": "contactId",
+                    "sourceType": "api_interface",
+                    "referenceKey": "get_contact_information"
+                }
+            ],
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": [],
+                "dataValidations": null
+            },
+            "filters": [],
+            "responseStructure": {
+                "results": [
+                    {
+                        "toObjectId": 1234,
+                        "associationTypes": [
+                            {
+                                "category": "HUBSPOT_DEFINED",
+                                "typeId": 4,
+                                "label": null
+                            }
+                        ]
+                    }
+                ]
+            },
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null,
+            "externalResourceCardKey": null
+        },
+        {
+            "name": "Get contact's associated companies v2",
+            "keyName": "get_contact_companies_list_v2",
+            "url": "https:\/\/api.hubapi.com\/crm\/v4\/objects\/contacts\/{{variables.contactId}}\/associations\/companies?limit=5",
+            "description": "Get Contact's associated companies list based on contact",
+            "llmDescription": null,
+            "requestType": "GET",
+            "inputVariables": [
+                {
+                    "name": "contactId",
+                    "sourceType": "api_interface",
+                    "referenceKey": "get_contact_information"
+                }
+            ],
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": [],
+                "dataValidations": null
+            },
+            "filters": [],
+            "responseStructure": {
+                "results": [
+                    {
+                        "toObjectId": 1234,
+                        "associationTypes": [
+                            {
+                                "category": "HUBSPOT_DEFINED",
+                                "typeId": 4,
+                                "label": null
+                            }
+                        ]
+                    }
+                ]
+            },
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null,
+            "externalResourceCardKey": null
+        },
+        {
+            "name": "Get contact's associated companies",
+            "keyName": "get_contact_companies_list",
+            "url": "https:\/\/api.hubapi.com\/crm\/v4\/objects\/contacts\/{{variables.contactId}}\/associations\/companies?limit=5",
+            "description": "Get Contact's associated companies list based on contact",
+            "llmDescription": null,
+            "requestType": "GET",
+            "inputVariables": [
+                {
+                    "name": "contactId",
+                    "sourceType": "api_interface",
+                    "referenceKey": "get_contact_information"
+                }
+            ],
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": [],
+                "dataValidations": null
+            },
+            "filters": [],
+            "responseStructure": {
+                "results": [
+                    {
+                        "toObjectId": 1234,
+                        "associationTypes": [
+                            {
+                                "category": "HUBSPOT_DEFINED",
+                                "typeId": 4,
+                                "label": null
+                            }
+                        ]
+                    }
+                ]
+            },
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null,
+            "externalResourceCardKey": null
+        },
+        {
+            "name": "Get deal information",
+            "keyName": "get_deal_information",
+            "url": "https:\/\/api.hubapi.com\/crm\/v3\/objects\/deals\/{{variables.dealId}}?properties=dealname,amount,pipeline,dealstage,closedate,hubspot_owner_id,dealtype,hs_priority,createdate,hs_lastmodifieddate,description,source,hs_object_source_label,{{variables.custom_fields}}",
+            "description": "Get Deal information using deal",
+            "llmDescription": null,
+            "requestType": "GET",
+            "inputVariables": [
+                {
+                    "name": "dealId",
+                    "sourceType": "api_interface",
+                    "referenceKey": "get_contact_deals_list"
+                }
+            ],
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": [],
+                "dataValidations": null
+            },
+            "filters": [],
+            "responseStructure": {
+                "id": "29177961232764",
+                "properties": {
+                    "amount": "500",
+                    "closedate": "2024-11-30T09:58:11.399Z",
+                    "createdate": "2024-11-17T10:00:00.479Z",
+                    "dealname": "Deal Name",
+                    "dealstage": "appointmentscheduled",
+                    "hs_lastmodifieddate": "2024-11-17T10:00:01.860Z",
+                    "hs_object_id": "29177962764",
+                    "pipeline": "default"
+                },
+                "createdAt": "2024-11-17T10:00:00.479Z",
+                "updatedAt": "2024-11-17T10:00:01.860Z",
+                "archived": false
+            },
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null,
+            "externalResourceCardKey": null
+        },
+        {
+            "name": "Get company information",
+            "keyName": "get_company_information",
+            "url": "https:\/\/api.hubapi.com\/crm\/v3\/objects\/companies\/{{variables.companyId}}?properties=name,domain,hubspot_owner_id,description,type,industry,numberofemployees,annualrevenue,city,state,country,phone,website,linkedin_company_page,facebook_company_page,hs_lastmodifieddate,createdate,{{variables.custom_fields}}",
+            "description": "Get Company information using company",
+            "llmDescription": null,
+            "requestType": "GET",
+            "inputVariables": [
+                {
+                    "name": "companyId",
+                    "sourceType": "api_interface",
+                    "referenceKey": "get_contact_information"
+                }
+            ],
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": [],
+                "dataValidations": null
+            },
+            "filters": [],
+            "responseStructure": {
+                "id": "25942027123264",
+                "properties": {
+                    "annualrevenue": "3000",
+                    "createdate": "2024-11-17T14:18:50.437Z",
+                    "domain": "domain.google.com",
+                    "hs_lastmodifieddate": "2024-11-18T04:42:10.596Z",
+                    "hs_object_id": "25942027234264",
+                    "industry": "ACCOUNTING",
+                    "name": null,
+                    "numberofemployees": "5",
+                    "phone": "+919876543210"
+                },
+                "createdAt": "2024-11-17T14:18:50.437Z",
+                "updatedAt": "2024-11-18T04:42:10.596Z",
+                "archived": false
+            },
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null,
+            "externalResourceCardKey": null
+        },
+        {
+            "name": "Get deal custom fields",
+            "keyName": "get_deal_custom_fields",
+            "url": "https:\/\/api.hubapi.com\/properties\/v1\/deals\/properties",
+            "description": "Get all custom fields for deals",
+            "llmDescription": null,
+            "requestType": "GET",
+            "inputVariables": null,
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": [],
+                "dataValidations": null
+            },
+            "filters": {
+                "customFieldFilter": {
+                    "like": null,
+                    "notLike": null,
+                    "equals": null,
+                    "notEquals": {
+                        "path": "",
+                        "on": "key_value",
+                        "keyFilter": "hubspotDefined",
+                        "value": true,
+                        "returnType": "value",
+                        "fetch": "many"
+                    }
+                }
+            },
+            "responseStructure": {
+                "results": [
+                    {
+                        "name": "custom_field_1",
+                        "label": "Custom Field 1",
+                        "type": "string",
+                        "fieldType": "text",
+                        "description": "Custom field description",
+                        "groupName": "dealinformation",
+                        "options": [],
+                        "createdUserId": 123,
+                        "updatedUserId": 123,
+                        "createdAt": "2024-01-01T00:00:00.000Z",
+                        "updatedAt": "2024-01-01T00:00:00.000Z"
+                    }
+                ]
+            },
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null,
+            "externalResourceCardKey": null
+        },
+        {
+            "name": "Get company custom fields",
+            "keyName": "get_company_custom_fields",
+            "url": "https:\/\/api.hubapi.com\/properties\/v1\/companies\/properties",
+            "description": "Get all custom fields for companies",
+            "llmDescription": null,
+            "requestType": "GET",
+            "inputVariables": null,
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": [],
+                "dataValidations": null
+            },
+            "filters": {
+                "customFieldFilter": {
+                    "like": null,
+                    "notLike": null,
+                    "equals": null,
+                    "notEquals": {
+                        "path": "",
+                        "on": "key_value",
+                        "keyFilter": "hubspotDefined",
+                        "value": true,
+                        "returnType": "value",
+                        "fetch": "many"
+                    }
+                }
+            },
+            "responseStructure": {
+                "results": [
+                    {
+                        "name": "custom_field_1",
+                        "label": "Custom Field 1",
+                        "type": "string",
+                        "fieldType": "text",
+                        "description": "Custom field description",
+                        "groupName": "companyinformation",
+                        "options": [],
+                        "createdUserId": 123,
+                        "updatedUserId": 123,
+                        "createdAt": "2024-01-01T00:00:00.000Z",
+                        "updatedAt": "2024-01-01T00:00:00.000Z"
+                    }
+                ]
+            },
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null,
+            "externalResourceCardKey": null
+        }
+    ],
+    "integrationPanel": {
+        "position": "main",
+        "cards": [
+            {
+                "key": "contact_info",
+                "title": "Contact info",
+                "cardCategory": null,
+                "keyName": null,
+                "priority": 3,
+                "type": "flat",
+                "arrayPath": null,
+                "apiChaining": null,
+                "outputMaps": {
+                    "flat_details": {
+                        "get_contact_information": [
+                            {
+                                "key": "first_name",
+                                "label": "First Name",
+                                "placeholderValue": "{{ response.properties.firstname }}",
+                                "type": null,
+                                "priority": 1,
+                                "deepLink": "https:\/\/app.hubspot.com\/contacts\/{{hub_id}}\/contact\/{{object_id}}",
+                                "objectPlaceholder": "{{response.id}}",
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "last_name",
+                                "label": "Last Name",
+                                "placeholderValue": "{{ response.properties.lastname }}",
+                                "type": null,
+                                "priority": 2,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "email",
+                                "label": "Email",
+                                "placeholderValue": "{{ response.properties.email }}",
+                                "type": null,
+                                "priority": 3,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "lead_status",
+                                "label": "Lead Status",
+                                "placeholderValue": "{{ response.properties.hs_lead_status }}",
+                                "type": null,
+                                "priority": 4,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "phone_number",
+                                "label": "Phone Number",
+                                "placeholderValue": "{{ response.properties.phone }}",
+                                "type": null,
+                                "priority": 5,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "job_title",
+                                "label": "Job Title",
+                                "placeholderValue": "{{ response.properties.jobtitle }}",
+                                "type": null,
+                                "priority": 6,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "lifecycle_stage",
+                                "label": "Lifecycle Stage",
+                                "placeholderValue": "{{ response.properties.lifecyclestage }}",
+                                "type": null,
+                                "priority": 7,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "owner",
+                                "label": "Owner",
+                                "placeholderValue": "{{ response.properties.hubspot_owner_id }}",
+                                "type": null,
+                                "priority": 8,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "city",
+                                "label": "City",
+                                "placeholderValue": "{{ response.properties.city }}",
+                                "type": null,
+                                "priority": 9,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "state\/region",
+                                "label": "State\/Region",
+                                "placeholderValue": "{{ response.properties.state }}",
+                                "type": null,
+                                "priority": 10,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "country",
+                                "label": "Country",
+                                "placeholderValue": "{{ response.properties.country }}",
+                                "type": null,
+                                "priority": 11,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "website_url",
+                                "label": "Website URL",
+                                "placeholderValue": "{{ response.properties.website }}",
+                                "type": null,
+                                "priority": 12,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "created_date",
+                                "label": "Created Date",
+                                "placeholderValue": "{{ response.properties.createdate }}",
+                                "type": null,
+                                "priority": 13,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "last_modified_date",
+                                "label": "Last Modified Date",
+                                "placeholderValue": "{{ response.properties.lastmodifieddate }}",
+                                "type": null,
+                                "priority": 14,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            }
+                        ]
+                    }
+                },
+                "customFields": {
+                    "array_path": "response",
+                    "api_chaining": null,
+                    "filters": {
+                        "get_contact_custom_fields": "customFieldFilter"
+                    },
+                    "output_maps": {
+                        "flat_details": {
+                            "get_contact_custom_fields": [
+                                {
+                                    "key": "{{ response.name }}",
+                                    "label": "{{ response.label }}",
+                                    "output_map_api_key": "get_contact_information",
+                                    "placeholder_value": "response.properties.{{ response.name }}"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "isCardNew": false,
+                "externalReferenceRequired": false,
+                "externalResourceReference": null
+            },
+            {
+                "key": "deal_info",
+                "title": "Deal info",
+                "cardCategory": null,
+                "keyName": null,
+                "priority": 1,
+                "type": "flat",
+                "arrayPath": null,
+                "apiChaining": {
+                    "get_deal_information": {
+                        "startPoint": "get_contact_information",
+                        "apiChain": [
+                            {
+                                "apiInterface": "get_contact_information",
+                                "outputVariables": {
+                                    "contactId": "{{ response.id}}"
+                                },
+                                "nextApi": "get_contact_deals_list"
+                            },
+                            {
+                                "apiInterface": "get_contact_deals_list",
+                                "outputVariables": {
+                                    "dealId": "{{ response.results[0].toObjectId}}"
+                                },
+                                "nextApi": null
+                            }
+                        ]
+                    }
+                },
+                "outputMaps": {
+                    "flat_details": {
+                        "get_deal_information": [
+                            {
+                                "key": "deal_name",
+                                "label": "Deal Name",
+                                "placeholderValue": "{{ response.properties.dealname }}",
+                                "type": null,
+                                "priority": 1,
+                                "deepLink": "https:\/\/app.hubspot.com\/contacts\/{{hub_id}}\/deal\/{{object_id}}",
+                                "objectPlaceholder": "{{response.id}}",
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "deal_description",
+                                "label": "Deal Description",
+                                "placeholderValue": "{{ response.properties.description }}",
+                                "type": null,
+                                "priority": 2,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "amount",
+                                "label": "Amount",
+                                "placeholderValue": "{{ response.properties.amount }}",
+                                "type": null,
+                                "priority": 3,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "pipeline",
+                                "label": "Pipeline",
+                                "placeholderValue": "{{ response.properties.pipeline }}",
+                                "type": null,
+                                "priority": 4,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "deal_stage",
+                                "label": "Deal Stage",
+                                "placeholderValue": "{{ response.properties.dealstage }}",
+                                "type": null,
+                                "priority": 5,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "close_date",
+                                "label": "Close Date",
+                                "placeholderValue": "{{ response.properties.closedate }}",
+                                "type": null,
+                                "priority": 6,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "deal_type",
+                                "label": "Deal Type",
+                                "placeholderValue": "{{ response.properties.dealtype }}",
+                                "type": null,
+                                "priority": 7,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "priority",
+                                "label": "Priority",
+                                "placeholderValue": "{{ response.properties.hs_priority }}",
+                                "type": null,
+                                "priority": 8,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "created_date",
+                                "label": "Created Date",
+                                "placeholderValue": "{{ response.properties.createdate }}",
+                                "type": null,
+                                "priority": 9,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "last_modified_date",
+                                "label": "Last Modified Date",
+                                "placeholderValue": "{{ response.properties.hs_lastmodifieddate }}",
+                                "type": null,
+                                "priority": 10,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "source",
+                                "label": "Source",
+                                "placeholderValue": "{{ response.properties.hs_object_source_label }}",
+                                "type": null,
+                                "priority": 11,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            }
+                        ]
+                    }
+                },
+                "customFields": {
+                    "array_path": "response",
+                    "api_chaining": null,
+                    "filters": {
+                        "get_deal_custom_fields": "customFieldFilter"
+                    },
+                    "output_maps": {
+                        "flat_details": {
+                            "get_deal_custom_fields": [
+                                {
+                                    "key": "{{ response.name }}",
+                                    "label": "{{ response.label }}",
+                                    "output_map_api_key": "get_deal_information",
+                                    "placeholder_value": "response.properties.{{ response.name }}"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "isCardNew": false,
+                "externalReferenceRequired": false,
+                "externalResourceReference": null
+            },
+            {
+                "key": "company_info",
+                "title": "Company info",
+                "cardCategory": null,
+                "keyName": null,
+                "priority": 2,
+                "type": "flat",
+                "arrayPath": null,
+                "apiChaining": {
+                    "get_company_information": {
+                        "startPoint": "get_contact_information",
+                        "apiChain": [
+                            {
+                                "apiInterface": "get_contact_information",
+                                "outputVariables": {
+                                    "companyId": "{{ response.properties.associatedcompanyid }}"
+                                },
+                                "nextApi": null
+                            }
+                        ]
+                    }
+                },
+                "outputMaps": {
+                    "flat_details": {
+                        "get_company_information": [
+                            {
+                                "key": "name",
+                                "label": "Name",
+                                "placeholderValue": "{{ response.properties.name }}",
+                                "type": null,
+                                "priority": 1,
+                                "deepLink": "https:\/\/app.hubspot.com\/contacts\/{{hub_id}}\/company\/{{object_id}}",
+                                "objectPlaceholder": "{{response.id}}",
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "domain",
+                                "label": "Domain",
+                                "placeholderValue": "{{ response.properties.domain }}",
+                                "type": null,
+                                "priority": 2,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "type",
+                                "label": "Type",
+                                "placeholderValue": "{{ response.properties.type }}",
+                                "type": null,
+                                "priority": 3,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "description",
+                                "label": "Description",
+                                "placeholderValue": "{{ response.properties.description }}",
+                                "type": null,
+                                "priority": 4,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "industry",
+                                "label": "Industry",
+                                "placeholderValue": "{{ response.properties.industry }}",
+                                "type": null,
+                                "priority": 5,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "number_of_employees",
+                                "label": "Number of Employees",
+                                "placeholderValue": "{{ response.properties.numberofemployees }}",
+                                "type": null,
+                                "priority": 6,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "annual_revenue",
+                                "label": "Annual Revenue",
+                                "placeholderValue": "{{ response.properties.annualrevenue }}",
+                                "type": null,
+                                "priority": 7,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "city",
+                                "label": "City",
+                                "placeholderValue": "{{ response.properties.city }}",
+                                "type": null,
+                                "priority": 8,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "state\/region",
+                                "label": "State\/Region",
+                                "placeholderValue": "{{ response.properties.state }}",
+                                "type": null,
+                                "priority": 9,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "country",
+                                "label": "Country",
+                                "placeholderValue": "{{ response.properties.country }}",
+                                "type": null,
+                                "priority": 10,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "phone_number",
+                                "label": "Phone Number",
+                                "placeholderValue": "{{ response.properties.phone }}",
+                                "type": null,
+                                "priority": 11,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "website_url",
+                                "label": "Website URL",
+                                "placeholderValue": "{{ response.properties.website }}",
+                                "type": null,
+                                "priority": 12,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "linked_in_company_page",
+                                "label": "LinkedIn Company Page",
+                                "placeholderValue": "{{ response.properties.linkedin_company_page }}",
+                                "type": null,
+                                "priority": 13,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "facebook_company_page",
+                                "label": "Facebook Company Page",
+                                "placeholderValue": "{{ response.properties.facebook_company_page }}",
+                                "type": null,
+                                "priority": 14,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "last_modified_date",
+                                "label": "Last Modified Date",
+                                "placeholderValue": "{{ response.properties.hs_lastmodifieddate }}",
+                                "type": null,
+                                "priority": 15,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            },
+                            {
+                                "key": "created_date",
+                                "label": "Created Date",
+                                "placeholderValue": "{{ response.properties.createdate }}",
+                                "type": null,
+                                "priority": 16,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false,
+                                "isFieldCustom": false
+                            }
+                        ]
+                    }
+                },
+                "customFields": {
+                    "array_path": "response",
+                    "api_chaining": null,
+                    "filters": {
+                        "get_company_custom_fields": "customFieldFilter"
+                    },
+                    "output_maps": {
+                        "flat_details": {
+                            "get_company_custom_fields": [
+                                {
+                                    "key": "{{ response.name }}",
+                                    "label": "{{ response.label }}",
+                                    "output_map_api_key": "get_company_information",
+                                    "placeholder_value": "response.properties.{{ response.name }}"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "isCardNew": false,
+                "externalReferenceRequired": false,
+                "externalResourceReference": null
+            }
+        ],
+        "forms": []
+    },
+    "baseUrlRequired": false,
+    "variablesConfig": [
+        {
+            "type": "number",
+            "name": "hubId",
+            "label": "Hub Id\/Portal Id",
+            "placeholder": "1234521",
+            "toolTipTitle": "Hub Id\/Portal Id of your hubspot account.",
+            "isRequired": false,
+            "interfaceDetails": null,
+            "interface_details": {
+                "key": "get_hub_id",
+                "placeholder_value": "{{response.portalId}}"
+            }
+        }
+    ],
+    "version": 7,
+    "reAuthRequired": false,
+    "newCardsAdded": null,
+    "versionUpdates": null,
+    "supportLinks": {
+        "setupGuideVideoLink": null,
+        "setupGuideVideoPreviewImage": null,
+        "helpArticleLink": "https:\/\/help.hiverhq.com\/custom-connectors\/hubspot-integration-with-hiver-using-custom-connectors"
+    },
+    "carouselImages": [],
+    "interpolationFields": null,
+    "advancedSettingsFields": [
+        "authType",
+        "authEndpointUrl",
+        "tokenEndpointUrl",
+        "refreshTokenUrl",
+        "scopes",
+        "grantType",
+        "keyName",
+        "prefix"
+    ],
+    "redirectUrl": "https:\/\/custom-integrations.hiverapi.com\/public\/v1\/api\/connector\/auth\/callback",
+    "oneClickAuthEnabled": false,
+    "hiddenFields": [
+        "hubId",
+        "oAuthClientId",
+        "oAuthClientSecret",
+        "oAuthEndUrl",
+        "oAuthTokenUrl",
+        "oAuthRefreshTokenUrl",
+        "authType",
+        "oAuthGrantType",
+        "oAuthHeaderName",
+        "oAuthHeaderPrefix",
+        "oAuthKeyName",
+        "oAuthScopes",
+        "oAuthRedirectUrl"
+    ],
+    "authType": "Oauth2",
+    "authEndpointUrl": "https:\/\/app.hubspot.com\/oauth\/authorize",
+    "tokenEndpointUrl": "https:\/\/api.hubapi.com\/oauth\/v1\/token",
+    "refreshTokenUrl": "https:\/\/api.hubapi.com\/oauth\/v1\/token",
+    "scopes": "oauth crm.objects.companies.read crm.objects.contacts.read crm.objects.deals.read sales-email-read",
+    "createdBy": 983212,
+    "createdAt": "2024-10-30T07:47:47Z",
+    "updatedBy": 983212,
+    "updatedAt": "2025-05-29T08:50:08Z"
+}
+        

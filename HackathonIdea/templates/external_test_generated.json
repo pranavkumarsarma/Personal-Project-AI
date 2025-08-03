@@ -1,0 +1,269 @@
+{
+  "type": "external-test",
+  "authDetails": {
+    "authType": "Oauth2",
+    "authEndpointUrl": "{{variables.base_url}}/oauth/authorize",
+    "tokenEndpointUrl": "{{variables.base_url}}/oauth/token",
+    "refreshTokenUrl": "{{variables.base_url}}/oauth/token",
+    "scopes": [
+      "users.read",
+      "projects.read"
+    ],
+    "grantType": "authorization_code",
+    "keyName": "Authorization",
+    "prefix": "Bearer ",
+    "metaParams": {
+      "authendpoint": {
+        "access_type": "offline",
+        "prompt": "consent"
+      }
+    }
+  },
+  "name": "External Test",
+  "description": "Connect your External Test application to sync users and projects data",
+  "logo": "https://via.placeholder.com/64x64.png?text=ET",
+  "featureKey": "ftr-ci-external-test",
+  "apiList": [
+    {
+      "name": "Get user by email",
+      "keyName": "get_user_by_email",
+      "url": "{{variables.base_url}}/api/v1/users/search",
+      "description": "Retrieve user information by email address",
+      "requestType": "GET",
+      "requestDetails": {
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "queryParameters": {
+          "email": "{{variables.sender_email}}"
+        }
+      },
+      "responseStructure": {
+        "data": {
+          "id": "string",
+          "email": "string",
+          "first_name": "string",
+          "last_name": "string",
+          "username": "string",
+          "role": "string",
+          "department": "string",
+          "created_at": "string",
+          "last_login": "string"
+        }
+      }
+    },
+    {
+      "name": "Get user by ID",
+      "keyName": "get_user_by_id",
+      "url": "{{variables.base_url}}/api/v1/users/{id}",
+      "description": "Retrieve user information by ID",
+      "requestType": "GET",
+      "requestDetails": {
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "responseStructure": {
+        "data": {
+          "id": "string",
+          "email": "string",
+          "first_name": "string",
+          "last_name": "string",
+          "username": "string",
+          "role": "string",
+          "department": "string",
+          "created_at": "string",
+          "last_login": "string"
+        }
+      }
+    },
+    {
+      "name": "Search users",
+      "keyName": "search_users",
+      "url": "{{variables.base_url}}/api/v1/users",
+      "description": "Search and list users",
+      "requestType": "GET",
+      "requestDetails": {
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "queryParameters": {
+          "limit": "20",
+          "offset": "0"
+        }
+      },
+      "responseStructure": {
+        "data": [
+          {
+            "id": "string",
+            "email": "string",
+            "first_name": "string",
+            "last_name": "string",
+            "username": "string",
+            "role": "string",
+            "department": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Get user projects",
+      "keyName": "get_user_projects",
+      "url": "{{variables.base_url}}/api/v1/users/{user_id}/projects",
+      "description": "Get projects associated with a user",
+      "requestType": "GET",
+      "requestDetails": {
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "responseStructure": {
+        "data": [
+          {
+            "id": "string",
+            "name": "string",
+            "description": "string",
+            "status": "string",
+            "created_at": "string",
+            "updated_at": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Get project by ID",
+      "keyName": "get_project_by_id",
+      "url": "{{variables.base_url}}/api/v1/projects/{id}",
+      "description": "Retrieve project information by ID",
+      "requestType": "GET",
+      "requestDetails": {
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "responseStructure": {
+        "data": {
+          "id": "string",
+          "name": "string",
+          "description": "string",
+          "status": "string",
+          "owner": {
+            "id": "string",
+            "name": "string",
+            "email": "string"
+          },
+          "team_members": [
+            {
+              "id": "string",
+              "name": "string",
+              "role": "string"
+            }
+          ],
+          "created_at": "string",
+          "updated_at": "string"
+        }
+      }
+    },
+    {
+      "name": "Search projects",
+      "keyName": "search_projects",
+      "url": "{{variables.base_url}}/api/v1/projects",
+      "description": "Search and list projects",
+      "requestType": "GET",
+      "requestDetails": {
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "queryParameters": {
+          "limit": "20",
+          "offset": "0"
+        }
+      },
+      "responseStructure": {
+        "data": [
+          {
+            "id": "string",
+            "name": "string",
+            "description": "string",
+            "status": "string",
+            "owner": {
+              "name": "string",
+              "email": "string"
+            },
+            "created_at": "string"
+          }
+        ]
+      }
+    }
+  ],
+  "integrationPanel": {
+    "position": "main",
+    "cards": [
+      {
+        "type": "flat",
+        "displayName": "User Information",
+        "apiName": "get_user_by_email",
+        "outputMaps": [
+          {
+            "key": "Name",
+            "placeholderValue": "{{response.data.first_name}} {{response.data.last_name}}"
+          },
+          {
+            "key": "Email",
+            "placeholderValue": "{{response.data.email}}"
+          },
+          {
+            "key": "Username",
+            "placeholderValue": "{{response.data.username}}"
+          },
+          {
+            "key": "Role",
+            "placeholderValue": "{{response.data.role}}"
+          },
+          {
+            "key": "Department",
+            "placeholderValue": "{{response.data.department}}"
+          },
+          {
+            "key": "Last Login",
+            "placeholderValue": "{{response.data.last_login}}"
+          }
+        ]
+      },
+      {
+        "type": "flat_with_list",
+        "displayName": "User Projects",
+        "apiName": "get_user_projects",
+        "outputMaps": [
+          {
+            "key": "Project Name",
+            "placeholderValue": "{{response.data.name}}"
+          },
+          {
+            "key": "Status",
+            "placeholderValue": "{{response.data.status}}"
+          },
+          {
+            "key": "Description",
+            "placeholderValue": "{{response.data.description}}"
+          },
+          {
+            "key": "Created",
+            "placeholderValue": "{{response.data.created_at}}"
+          }
+        ]
+      }
+    ],
+    "forms": []
+  },
+  "variablesConfig": {
+    "baseUrl": {
+      "type": "text",
+      "displayName": "Base URL",
+      "tooltip": "Enter your External Test instance URL (e.g., https://your-company.external-test.com)",
+      "placeholder": "https://your-company.external-test.com",
+      "required": true
+    }
+  },
+  "baseUrlRequired": true
+}

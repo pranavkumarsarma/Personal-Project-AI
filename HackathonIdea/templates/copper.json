@@ -1,0 +1,525 @@
+{
+    "id": "e434ac84-1653-4cc6-aa2d-34a0ff0579ff",
+    "type": "copper",
+    "authDetails": {
+        "authType": "ApiKey",
+        "location": "header",
+        "keyName": "X-PW-AccessToken",
+        "prefix": ""
+    },
+    "name": "Copper",
+    "description": "Integrate with Copper to access and view your person and opportunity information easily.",
+    "logo": "https:\/\/cdn.hiverhq.com\/connectors-module\/connectors-icons\/v2\/connector_copper.svg",
+    "featureKey": "ftr-ci-copper",
+    "testUrlDetails": null,
+    "apiList": [
+        {
+            "name": "View person details",
+            "keyName": "get_person_information",
+            "url": "https:\/\/api.copper.com\/developer_api\/v1\/people\/fetch_by_email",
+            "description": "Shows Person information associated with the sender's email. A Person is an individual with whom you communicate. ",
+            "requestType": "POST",
+            "inputVariables": null,
+            "requestDetails": {
+                "variables": [],
+                "headers": {
+                    "X-PW-Application": "developer_api",
+                    "X-PW-UserEmail": "{{variables.copperaccountemail}}"
+                },
+                "queryParameters": [],
+                "body": {
+                    "email": "{{variables.sender_email}}"
+                },
+                "dataValidations": null
+            },
+            "responseStructure": {
+                "id": 27140442,
+                "name": "My Contact",
+                "prefix": null,
+                "first_name": "My",
+                "middle_name": null,
+                "last_name": "Contact",
+                "suffix": null,
+                "address": null,
+                "assignee_id": null,
+                "company_id": null,
+                "company_name": null,
+                "contact_type_id": 451492,
+                "details": null,
+                "emails": [
+                    {
+                        "email": "mycontact_123@noemail.com",
+                        "category": "work"
+                    }
+                ],
+                "phone_numbers": [
+                    {
+                        "number": "415-123-45678",
+                        "category": "mobile"
+                    }
+                ],
+                "socials": [],
+                "tags": [],
+                "title": null,
+                "websites": [],
+                "custom_fields": [
+                    {
+                        "custom_field_definition_id": 100764,
+                        "value": null
+                    },
+                    {
+                        "custom_field_definition_id": 103481,
+                        "value": null
+                    }
+                ],
+                "date_created": 1490045413,
+                "date_modified": 1490045413,
+                "interaction_count": 0
+            },
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null
+        },
+        {
+            "name": "View company details",
+            "keyName": "get_company_information",
+            "url": "https:\/\/api.copper.com\/developer_api\/v1\/companies\/{{variables.companyid}}",
+            "description": "Shows the Company information associated with the sender's email. A Company is an organization with which you communicate.",
+            "requestType": "GET",
+            "inputVariables": [
+                {
+                    "name": "companyid",
+                    "sourceType": "api_interface",
+                    "referenceKey": "get_person_information"
+                }
+            ],
+            "requestDetails": {
+                "variables": [],
+                "headers": {
+                    "X-PW-Application": "developer_api",
+                    "X-PW-UserEmail": "{{variables.copperaccountemail}}"
+                },
+                "queryParameters": [],
+                "body": [],
+                "dataValidations": null
+            },
+            "responseStructure": {
+                "id": 9607580,
+                "name": "Dunder Mifflin (sample)",
+                "address": {
+                    "street": "213 West Main Street",
+                    "city": "Scranton",
+                    "state": "PA",
+                    "postal_code": "18501",
+                    "country": ""
+                },
+                "assignee_id": null,
+                "contact_type_id": null,
+                "details": "Keywords: Dunder Mifflin, Dunder Mifflin Infinity, Dunder Mifflin Paper, Dunder Mifflin Scranton, Dunder-mifflin, Dunder-mifflin Paper, Dunder-mifflin Scranton, Dundermifflin, NBC, NBC.com, Office 360, Ryan Howard, Scranton Office Supplies, The Office 360, The Office Tv, The Office Tv Series, The Office Tv Show",
+                "email_domain": "dundermifflin.com",
+                "phone_numbers": [
+                    {
+                        "number": "4153554776",
+                        "category": "work"
+                    }
+                ],
+                "primary_contact_id": 27140359,
+                "socials": [],
+                "tags": [],
+                "websites": [
+                    {
+                        "url": "http:\/\/www.dundermifflin.com\/index.shtml",
+                        "category": "work"
+                    },
+                    {
+                        "url": "https:\/\/www.nbcstore.com\/shop-by-show\/the-office.html?shop_by_theme=7",
+                        "category": "work"
+                    },
+                    {
+                        "url": "http:\/\/dundermifflin.com",
+                        "category": "work"
+                    }
+                ],
+                "custom_fields": [
+                    {
+                        "custom_field_definition_id": 100764,
+                        "value": null
+                    },
+                    {
+                        "custom_field_definition_id": 103481,
+                        "value": null
+                    }
+                ],
+                "interaction_count": 0,
+                "date_created": 1483988828,
+                "date_modified": 1489018922
+            },
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null
+        },
+        {
+            "name": "Get opportunities information",
+            "keyName": "get_opportunity_info",
+            "url": "https:\/\/api.copper.com\/developer_api\/v1\/opportunities\/search",
+            "description": "Shows the Opportunity info based on the sender's email. An Opportunity is a potential business deal.",
+            "requestType": "POST",
+            "inputVariables": [
+                {
+                    "name": "companyid",
+                    "sourceType": "api_interface",
+                    "referenceKey": "get_person_information"
+                }
+            ],
+            "requestDetails": {
+                "variables": [],
+                "headers": {
+                    "X-PW-Application": "developer_api",
+                    "X-PW-UserEmail": "{{variables.copperaccountemail}}"
+                },
+                "queryParameters": [],
+                "body": {
+                    "page_size": 25,
+                    "sort_by": "date_modified",
+                    "company_ids": "{{variables.companyid}}"
+                },
+                "dataValidations": null
+            },
+            "responseStructure": {
+                "id": 9607580,
+                "name": "Dunder Mifflin (sample)",
+                "address": {
+                    "street": "213 West Main Street",
+                    "city": "Scranton",
+                    "state": "PA",
+                    "postal_code": "18501",
+                    "country": ""
+                },
+                "assignee_id": null,
+                "contact_type_id": null,
+                "details": "Keywords: Dunder Mifflin, Dunder Mifflin Infinity, Dunder Mifflin Paper, Dunder Mifflin Scranton, Dunder-mifflin, Dunder-mifflin Paper, Dunder-mifflin Scranton, Dundermifflin, NBC, NBC.com, Office 360, Ryan Howard, Scranton Office Supplies, The Office 360, The Office Tv, The Office Tv Series, The Office Tv Show",
+                "email_domain": "dundermifflin.com",
+                "phone_numbers": [
+                    {
+                        "number": "4153554776",
+                        "category": "work"
+                    }
+                ],
+                "primary_contact_id": 27140359,
+                "socials": [],
+                "tags": [],
+                "websites": [
+                    {
+                        "url": "http:\/\/www.dundermifflin.com\/index.shtml",
+                        "category": "work"
+                    },
+                    {
+                        "url": "https:\/\/www.nbcstore.com\/shop-by-show\/the-office.html?shop_by_theme=7",
+                        "category": "work"
+                    },
+                    {
+                        "url": "http:\/\/dundermifflin.com",
+                        "category": "work"
+                    }
+                ],
+                "custom_fields": [
+                    {
+                        "custom_field_definition_id": 100764,
+                        "value": null
+                    },
+                    {
+                        "custom_field_definition_id": 103481,
+                        "value": null
+                    }
+                ],
+                "interaction_count": 0,
+                "date_created": 1483988828,
+                "date_modified": 1489018922
+            },
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null
+        }
+    ],
+    "integrationPanel": {
+        "position": "main",
+        "cards": [
+            {
+                "key": "person_info",
+                "title": "Person info",
+                "keyName": null,
+                "priority": 3,
+                "type": "flat",
+                "arrayPath": null,
+                "apiChaining": null,
+                "outputMaps": {
+                    "flat_details": {
+                        "get_person_information": [
+                            {
+                                "key": "name",
+                                "label": "Name",
+                                "placeholderValue": "{{response.first_name}} {{response.last_name}}",
+                                "type": null,
+                                "priority": 1,
+                                "deepLink": "https:\/\/app.copper.com\/companies\/{{copper_id}}\/app#\/browse\/list\/people\/default?context=people-{{object_id}}&preview=people-{{object_id}}",
+                                "objectPlaceholder": "{{response.id}}",
+                                "enabled": true,
+                                "isFieldNew": false
+                            },
+                            {
+                                "key": "email",
+                                "label": "Email",
+                                "placeholderValue": "{{response.emails[0].email}}",
+                                "type": null,
+                                "priority": 2,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false
+                            },
+                            {
+                                "key": "phone",
+                                "label": "Phone",
+                                "placeholderValue": "{{response.phone_numbers[0].number}}",
+                                "type": null,
+                                "priority": 3,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false
+                            },
+                            {
+                                "key": "company",
+                                "label": "Company",
+                                "placeholderValue": "{{response.company_name}}",
+                                "type": null,
+                                "priority": 4,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false
+                            },
+                            {
+                                "key": "title",
+                                "label": "Title",
+                                "placeholderValue": "{{response.title}}",
+                                "type": null,
+                                "priority": 5,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false
+                            },
+                            {
+                                "key": "owner",
+                                "label": "Owner",
+                                "placeholderValue": "{{response.assignee_id}}",
+                                "type": null,
+                                "priority": 6,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false
+                            }
+                        ]
+                    }
+                },
+                "isCardNew": false,
+                "externalReferenceRequired": false,
+                "externalResourceReference": null
+            },
+            {
+                "key": "company_info",
+                "title": "Company info",
+                "keyName": null,
+                "priority": 2,
+                "type": "flat",
+                "arrayPath": null,
+                "apiChaining": {
+                    "get_company_information": {
+                        "startPoint": "get_person_information",
+                        "apiChain": [
+                            {
+                                "apiInterface": "get_person_information",
+                                "outputVariables": {
+                                    "companyid": "{{ response.company_id }}"
+                                },
+                                "nextApi": null
+                            }
+                        ]
+                    }
+                },
+                "outputMaps": {
+                    "flat_details": {
+                        "get_company_information": [
+                            {
+                                "key": "company_name",
+                                "label": "Company Name",
+                                "placeholderValue": "{{response.name}}",
+                                "type": null,
+                                "priority": 1,
+                                "deepLink": "https:\/\/app.copper.com\/companies\/{{copper_id}}\/app#\/browse\/list\/companies\/default?context=companies-{{object_id}}&preview=companies-{{object_id}}",
+                                "objectPlaceholder": "{{response.id}}",
+                                "enabled": true,
+                                "isFieldNew": false
+                            },
+                            {
+                                "key": "company_phone",
+                                "label": "Company Phone",
+                                "placeholderValue": "{{response.phone_numbers[0].number}}",
+                                "type": null,
+                                "priority": 2,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false
+                            },
+                            {
+                                "key": "website",
+                                "label": "Website",
+                                "placeholderValue": "{{response.websites[0].url}}",
+                                "type": null,
+                                "priority": 3,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false
+                            },
+                            {
+                                "key": "domain",
+                                "label": "Domain",
+                                "placeholderValue": "{{response.email_domain}}",
+                                "type": null,
+                                "priority": 4,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false
+                            }
+                        ]
+                    }
+                },
+                "isCardNew": false,
+                "externalReferenceRequired": false,
+                "externalResourceReference": null
+            },
+            {
+                "key": "opportunity_info",
+                "title": "Opportunity info",
+                "keyName": null,
+                "priority": 1,
+                "type": "flat_with_list",
+                "arrayPath": "response",
+                "apiChaining": {
+                    "get_opportunity_info": {
+                        "startPoint": "get_person_information",
+                        "apiChain": [
+                            {
+                                "apiInterface": "get_person_information",
+                                "outputVariables": {
+                                    "companyid": "{{ response.company_id }}"
+                                },
+                                "nextApi": null
+                            }
+                        ]
+                    }
+                },
+                "outputMaps": {
+                    "list_details": {
+                        "get_opportunity_info": [
+                            {
+                                "key": "opportunity_name",
+                                "label": "Opportunity Name",
+                                "placeholderValue": "{{item.name}}",
+                                "type": null,
+                                "priority": 1,
+                                "deepLink": "https:\/\/app.copper.com\/companies\/{{copper_id}}\/app#\/browse\/board\/opportunities\/default?context=opportunities-{{object_id}}&preview=opportunities-{{object_id}}",
+                                "objectPlaceholder": "{{item.id}}",
+                                "enabled": true,
+                                "isFieldNew": false
+                            },
+                            {
+                                "key": "monetary_value_and_unit",
+                                "label": "Monetary Value and Unit",
+                                "placeholderValue": "{{item.monetary_value}} {{item.monetary_unit}}",
+                                "type": null,
+                                "priority": 2,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false
+                            },
+                            {
+                                "key": "converted_value_and_unit",
+                                "label": "Converted Value and Unit",
+                                "placeholderValue": "{{item.converted_value}} {{item.converted_unit}}",
+                                "type": null,
+                                "priority": 3,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false
+                            },
+                            {
+                                "key": "status",
+                                "label": "Status",
+                                "placeholderValue": "{{item.status}}",
+                                "type": null,
+                                "priority": 4,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false
+                            }
+                        ]
+                    }
+                },
+                "isCardNew": false,
+                "externalReferenceRequired": false,
+                "externalResourceReference": null
+            }
+        ],
+        "forms": []
+    },
+    "baseUrlRequired": true,
+    "variablesConfig": [
+        {
+            "type": "text",
+            "name": "copperaccountemail",
+            "label": "Your Copper Account Email",
+            "placeholder": "yourcopperaccountemail@emailid.com",
+            "toolTipTitle": "Enter the email address of your Copper account.",
+            "isRequired": true
+        },
+        {
+            "type": "number",
+            "name": "copperId",
+            "label": "Your Copper Account ID",
+            "placeholder": "1234521",
+            "toolTipTitle": "Account ID of your Copper account. Go to your URL and check for the id -> https:\/\/app.copper.com\/companies\/{{your_copper_account_id}}",
+            "isRequired": true
+        }
+    ],
+    "version": 4,
+    "reAuthRequired": false,
+    "newCardsAdded": null,
+    "versionUpdates": null,
+    "supportLinks": {
+        "setupGuideVideoLink": null,
+        "setupGuideVideoPreviewImage": null,
+        "helpArticleLink": "https:\/\/help.hiverhq.com\/custom-connectors\/copper-integration-with-hiver-using-custom-connectors"
+    },
+    "interpolationFields": null,
+    "advancedSettingsFields": [
+        "authType",
+        "location",
+        "keyName",
+        "prefix"
+    ],
+    "redirectUrl": "https:\/\/custom-integrations.hiverapi.com\/public\/v1\/api\/connector\/auth\/callback",
+    "createdBy": 485164,
+    "createdAt": "2025-02-12T07:31:59Z",
+    "updatedBy": 983212,
+    "updatedAt": "2025-02-28T10:29:46Z"
+}
+        

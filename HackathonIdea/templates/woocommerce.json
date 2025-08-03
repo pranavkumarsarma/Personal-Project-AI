@@ -1,0 +1,482 @@
+{
+    "id": "6bb74ce0-126e-4704-a31e-62edf5dcee8a",
+    "type": "woocommerce",
+    "authDetails": {
+        "authType": "BasicAuth",
+        "location": "headers",
+        "keyName": "Authorization",
+        "prefix": "Basic"
+    },
+    "name": "WooCommerce",
+    "description": "Integrate with WooCommerce to access and view your customer and order information.",
+    "logo": "https:\/\/cdn.hiverhq.com\/connectors-module\/connectors-icons\/v2\/connector_woocommerce.svg",
+    "featureKey": "ftr-ci-woocommerce",
+    "testUrlDetails": null,
+    "apiList": [
+        {
+            "name": "Get customer information",
+            "keyName": "get_customer_information",
+            "url": "https:\/\/{{variables.site_name}}\/wp-json\/wc\/v2\/customers?email={{variables.sender_email}}",
+            "description": "Get customer information associated with the sender's email.",
+            "requestType": "GET",
+            "inputVariables": null,
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": [],
+                "dataValidations": null
+            },
+            "responseStructure": {
+                "id": 261598405,
+                "date_created": "2025-02-03T17:38:17",
+                "date_created_gmt": "2025-02-03T12:08:17",
+                "date_modified": "2025-02-03T17:38:17",
+                "date_modified_gmt": "2025-02-03T12:08:17",
+                "email": "pranavhivertest@tanya.hiver.space",
+                "first_name": "Pranav",
+                "last_name": "Kumar",
+                "role": "customer",
+                "username": "Pranav",
+                "billing": {
+                    "first_name": "",
+                    "last_name": "",
+                    "company": "",
+                    "address_1": "",
+                    "address_2": "",
+                    "city": "",
+                    "postcode": "",
+                    "country": "",
+                    "state": "",
+                    "email": "",
+                    "phone": ""
+                },
+                "shipping": {
+                    "first_name": "",
+                    "last_name": "",
+                    "company": "",
+                    "address_1": "",
+                    "address_2": "",
+                    "city": "",
+                    "postcode": "",
+                    "country": "",
+                    "state": "",
+                    "phone": ""
+                },
+                "is_paying_customer": false,
+                "avatar_url": "https:\/\/secure.gravatar.com\/avatar\/57d6585600942651d3b5d2681344447a?s=96&d=identicon&r=g",
+                "meta_data": [
+                    {
+                        "id": 85,
+                        "key": "wc_order_count_wp",
+                        "value": "0"
+                    },
+                    {
+                        "id": 86,
+                        "key": "wc_money_spent_wp",
+                        "value": "0"
+                    }
+                ],
+                "orders_count": 0,
+                "total_spent": "0.00",
+                "_links": {
+                    "self": [
+                        {
+                            "href": "https:\/\/ecom-exactly-pleasant-dream.wpcomstaging.com\/wp-json\/wc\/v2\/customers\/261598405",
+                            "targetHints": {
+                                "allow": [
+                                    "GET",
+                                    "POST",
+                                    "PUT",
+                                    "PATCH",
+                                    "DELETE"
+                                ]
+                            }
+                        }
+                    ],
+                    "collection": [
+                        {
+                            "href": "https:\/\/ecom-exactly-pleasant-dream.wpcomstaging.com\/wp-json\/wc\/v2\/customers"
+                        }
+                    ]
+                }
+            },
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null
+        },
+        {
+            "name": "Get order information",
+            "keyName": "get_order_information",
+            "url": "https:\/\/{{variables.site_name}}\/wp-json\/wc\/v2\/orders?customer={{variables.customerId}}",
+            "description": "View the list of orders associated with the Customer.",
+            "requestType": "GET",
+            "inputVariables": [
+                {
+                    "name": "customerId",
+                    "sourceType": "api_interface",
+                    "referenceKey": "get_customer_information"
+                }
+            ],
+            "requestDetails": {
+                "variables": [],
+                "headers": [],
+                "queryParameters": [],
+                "body": [],
+                "dataValidations": null
+            },
+            "responseStructure": {
+                "id": 52,
+                "parent_id": 0,
+                "status": "pending",
+                "currency": "USD",
+                "version": "9.6.0",
+                "prices_include_tax": false,
+                "date_created": "2025-02-03T16:14:32",
+                "date_modified": "2025-02-04T17:08:34",
+                "discount_total": "0.00",
+                "discount_tax": "0.00",
+                "shipping_total": "0.00",
+                "shipping_tax": "0.00",
+                "cart_tax": "0.00",
+                "total": "0.00",
+                "total_tax": "0.00",
+                "customer_id": 261598404,
+                "order_key": "wc_order_dViSuKcE50B2x",
+                "billing": {
+                    "first_name": "Bray",
+                    "last_name": "Chan",
+                    "company": "Grexit",
+                    "address_1": "HSR Layout",
+                    "address_2": "HSR",
+                    "city": "Bangalore",
+                    "state": "KA",
+                    "postcode": "",
+                    "country": "IN",
+                    "email": "ci3@samurai.hiver.dev",
+                    "phone": "1243124"
+                },
+                "shipping": {
+                    "first_name": "Bray",
+                    "last_name": "Chan",
+                    "company": "Grexit",
+                    "address_1": "HSR Layout",
+                    "address_2": "HSR",
+                    "city": "Bangalore",
+                    "state": "KA",
+                    "postcode": "",
+                    "country": "IN",
+                    "phone": "1243124"
+                },
+                "payment_method": "",
+                "payment_method_title": "",
+                "transaction_id": "",
+                "customer_ip_address": "",
+                "customer_user_agent": "",
+                "created_via": "admin",
+                "customer_note": "Thanks",
+                "date_completed": null,
+                "date_paid": null,
+                "cart_hash": "",
+                "number": "52",
+                "meta_data": [
+                    {
+                        "id": 7,
+                        "key": "_wc_order_attribution_source_type",
+                        "value": "admin"
+                    },
+                    {
+                        "id": 15,
+                        "key": "_wc_shipment_tracking_items",
+                        "value": [
+                            {
+                                "tracking_provider": "DTDC",
+                                "custom_tracking_provider": "",
+                                "custom_tracking_link": "",
+                                "tracking_number": "1234324",
+                                "date_shipped": "1738627200",
+                                "tracking_id": "7b667f9e632cc3d0b09c768055b3c100"
+                            }
+                        ]
+                    }
+                ],
+                "line_items": [
+                    {
+                        "id": 1,
+                        "name": "Product - 1 - Posters",
+                        "product_id": 50,
+                        "variation_id": 0,
+                        "quantity": 1,
+                        "tax_class": "",
+                        "subtotal": "0.00",
+                        "subtotal_tax": "0.00",
+                        "total": "0.00",
+                        "total_tax": "0.00",
+                        "taxes": [],
+                        "meta_data": [],
+                        "sku": "",
+                        "price": 0,
+                        "image": {
+                            "id": "",
+                            "src": ""
+                        },
+                        "parent_name": null
+                    }
+                ],
+                "tax_lines": [],
+                "shipping_lines": [],
+                "fee_lines": [],
+                "coupon_lines": [],
+                "refunds": [],
+                "payment_url": "https:\/\/ecom-exactly-pleasant-dream.wpcomstaging.com\/checkout\/order-pay\/52\/?pay_for_order=true&key=wc_order_dViSuKcE50B2x",
+                "is_editable": true,
+                "needs_payment": false,
+                "needs_processing": true,
+                "date_created_gmt": "2025-02-03T10:44:32",
+                "date_modified_gmt": "2025-02-04T11:38:34",
+                "date_completed_gmt": null,
+                "date_paid_gmt": null,
+                "gift_cards": [],
+                "currency_symbol": "$",
+                "_links": {
+                    "self": [
+                        {
+                            "href": "https:\/\/ecom-exactly-pleasant-dream.wpcomstaging.com\/wp-json\/wc\/v2\/orders\/52",
+                            "targetHints": {
+                                "allow": [
+                                    "GET",
+                                    "POST",
+                                    "PUT",
+                                    "PATCH",
+                                    "DELETE"
+                                ]
+                            }
+                        }
+                    ],
+                    "collection": [
+                        {
+                            "href": "https:\/\/ecom-exactly-pleasant-dream.wpcomstaging.com\/wp-json\/wc\/v2\/orders"
+                        }
+                    ],
+                    "customer": [
+                        {
+                            "href": "https:\/\/ecom-exactly-pleasant-dream.wpcomstaging.com\/wp-json\/wc\/v2\/customers\/261598404"
+                        }
+                    ]
+                }
+            },
+            "availableForAutomation": false,
+            "automationMetadata": null,
+            "responseToAutomations": null
+        }
+    ],
+    "integrationPanel": {
+        "position": "main",
+        "cards": [
+            {
+                "key": "customer_info",
+                "title": "Customer info",
+                "keyName": null,
+                "priority": 1,
+                "type": "flat",
+                "arrayPath": null,
+                "apiChaining": null,
+                "outputMaps": {
+                    "flat_details": {
+                        "get_customer_information": [
+                            {
+                                "key": "name",
+                                "label": "Name",
+                                "placeholderValue": "{{response[0].first_name}} {{response[0].last_name}}",
+                                "type": null,
+                                "priority": 1,
+                                "deepLink": "https:\/\/{{site_name}}\/wp-admin\/user-edit.php?user_id={{object_id}}",
+                                "objectPlaceholder": "{{response[0].id}}",
+                                "enabled": true,
+                                "isFieldNew": false
+                            },
+                            {
+                                "key": "email",
+                                "label": "Email",
+                                "placeholderValue": "{{response[0].email}}",
+                                "type": null,
+                                "priority": 2,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false
+                            },
+                            {
+                                "key": "phone",
+                                "label": "Phone",
+                                "placeholderValue": "{{response[0].billing.phone}}",
+                                "type": null,
+                                "priority": 3,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false
+                            },
+                            {
+                                "key": "billing_address_city",
+                                "label": "Billing Address City",
+                                "placeholderValue": "{{response[0].billing.city}}",
+                                "type": null,
+                                "priority": 4,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false
+                            },
+                            {
+                                "key": "shipping_address_city",
+                                "label": "Shipping Address City",
+                                "placeholderValue": "{{response[0].shipping.city}}",
+                                "type": null,
+                                "priority": 5,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false
+                            },
+                            {
+                                "key": "orders_count",
+                                "label": "Orders Count",
+                                "placeholderValue": "{{response[0].orders_count}}",
+                                "type": null,
+                                "priority": 6,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false
+                            }
+                        ]
+                    }
+                },
+                "isCardNew": false,
+                "externalReferenceRequired": false,
+                "externalResourceReference": null
+            },
+            {
+                "key": "orders_info",
+                "title": "Orders info",
+                "keyName": null,
+                "priority": 2,
+                "type": "flat_with_list",
+                "arrayPath": "response",
+                "apiChaining": {
+                    "get_order_information": {
+                        "startPoint": "get_customer_information",
+                        "apiChain": [
+                            {
+                                "apiInterface": "get_customer_information",
+                                "outputVariables": {
+                                    "customerId": "{{ response[0].id }}"
+                                },
+                                "nextApi": null
+                            }
+                        ]
+                    }
+                },
+                "outputMaps": {
+                    "list_details": {
+                        "get_order_information": [
+                            {
+                                "key": "id",
+                                "label": "ID",
+                                "placeholderValue": "{{item.id}}",
+                                "type": null,
+                                "priority": 1,
+                                "deepLink": "https:\/\/{{site_name}}\/wp-admin\/admin.php?page=wc-orders&action=edit&id={{object_id}}",
+                                "objectPlaceholder": "{{item.id}}",
+                                "enabled": true,
+                                "isFieldNew": false
+                            },
+                            {
+                                "key": "status",
+                                "label": "Status",
+                                "placeholderValue": "{{item.status}}",
+                                "type": null,
+                                "priority": 2,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false
+                            },
+                            {
+                                "key": "total",
+                                "label": "Total",
+                                "placeholderValue": "{{item.total}}",
+                                "type": null,
+                                "priority": 3,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false
+                            },
+                            {
+                                "key": "customer",
+                                "label": "Customer",
+                                "placeholderValue": "{{item.customer_id}}",
+                                "type": null,
+                                "priority": 4,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false
+                            },
+                            {
+                                "key": "payment_method",
+                                "label": "Payment Method",
+                                "placeholderValue": "{{item.payment_method}}",
+                                "type": null,
+                                "priority": 5,
+                                "deepLink": null,
+                                "objectPlaceholder": null,
+                                "enabled": true,
+                                "isFieldNew": false
+                            }
+                        ]
+                    }
+                },
+                "isCardNew": false,
+                "externalReferenceRequired": false,
+                "externalResourceReference": null
+            }
+        ],
+        "forms": []
+    },
+    "baseUrlRequired": null,
+    "variablesConfig": [
+        {
+            "type": "text",
+            "name": "siteName",
+            "label": "Site Name",
+            "placeholder": "example.com",
+            "toolTipTitle": "Your WordPress site name (Include without https:\/\/).",
+            "isRequired": true
+        }
+    ],
+    "version": 3,
+    "reAuthRequired": false,
+    "newCardsAdded": null,
+    "versionUpdates": null,
+    "supportLinks": {
+        "setupGuideVideoLink": null,
+        "setupGuideVideoPreviewImage": null,
+        "helpArticleLink": null
+    },
+    "interpolationFields": null,
+    "advancedSettingsFields": [
+        "authType",
+        "location",
+        "keyName",
+        "prefix"
+    ],
+    "redirectUrl": "https:\/\/custom-integrations.hiverapi.com\/public\/v1\/api\/connector\/auth\/callback",
+    "createdBy": 485164,
+    "createdAt": "2025-02-17T10:00:14Z",
+    "updatedBy": 983212,
+    "updatedAt": "2025-02-28T10:31:18Z"
+}
+        

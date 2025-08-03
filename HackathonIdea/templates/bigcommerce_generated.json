@@ -1,0 +1,152 @@
+{
+  "type": "bigcommerce",
+  "authDetails": {
+    "authType": "ApiKey",
+    "location": "header",
+    "keyName": "X-Auth-Token",
+    "prefix": ""
+  },
+  "name": "BigCommerce",
+  "description": "Integrate with BigCommerce to access and view your Customer information easily.",
+  "logo": "https://cdn.hiverhq.com/connectors-module/connectors-icons/connector_bigcommerce.svg",
+  "featureKey": "ftr-ci-netsuite",
+  "test_url_details": null,
+  "api_list": [
+    {
+      "name": "Get customer information",
+      "key_name": "get_customer_information",
+      "url": "https://api.bigcommerce.com/stores/{{variables.store_hash}}/v3/customers?email:in={{variables.sender_email}}",
+      "description": "Get customer information by email",
+      "request_type": "GET",
+      "input_variables": null,
+      "request_details": {
+        "variables": {},
+        "headers": {},
+        "query_parameters": {},
+        "body": {},
+        "data_validations": null
+      },
+      "response_structure": {
+        "data": [
+          {
+            "id": 12345,
+            "email": "john.doe@example.com",
+            "first_name": "John",
+            "last_name": "Doe",
+            "company": "Acme Corp",
+            "phone": "+1234567890",
+            "registration_ip_address": "192.168.1.1",
+            "customer_group_id": 1,
+            "notes": "VIP Customer",
+            "tax_exempt_category": "",
+            "date_created": "2023-01-15T10:30:00.000Z",
+            "date_modified": "2023-06-20T14:45:00.000Z",
+            "accepts_product_review_abandoned_cart_emails": true,
+            "store_credit_amounts": [
+              {
+                "amount": 50.0
+              }
+            ],
+            "origin_channel_id": 1,
+            "channel_ids": [
+              1,
+              2
+            ]
+          }
+        ],
+        "meta": {
+          "pagination": {
+            "total": 1,
+            "count": 1,
+            "per_page": 50,
+            "current_page": 1,
+            "total_pages": 1
+          }
+        }
+      }
+    }
+  ],
+  "integration_panel": {
+    "position": "main",
+    "cards": [
+      {
+        "key": "customer_info",
+        "title": "Customer info",
+        "priority": 1,
+        "type": "flat",
+        "array_path": null,
+        "output_maps": {
+          "flat_details": {
+            "get_customer_information": [
+              {
+                "key": "first_name",
+                "label": "First Name",
+                "placeholder_value": "{{response.data[0].first_name}}",
+                "priority": 1,
+                "deep_link": "https://store-{{variables.store_hash}}.mybigcommerce.com/manage/customers/{{object_id}}",
+                "object_placeholder": "{{response.data[0].id}}",
+                "enabled": true,
+                "is_field_new": false
+              },
+              {
+                "key": "last_name",
+                "label": "Last Name",
+                "placeholder_value": "{{response.data[0].last_name}}",
+                "priority": 2,
+                "enabled": true,
+                "is_field_new": false
+              },
+              {
+                "key": "email",
+                "label": "Email",
+                "placeholder_value": "{{response.data[0].email}}",
+                "priority": 3,
+                "enabled": true,
+                "is_field_new": false
+              },
+              {
+                "key": "company",
+                "label": "Company",
+                "placeholder_value": "{{response.data[0].company}}",
+                "priority": 4,
+                "enabled": true,
+                "is_field_new": false
+              },
+              {
+                "key": "phone",
+                "label": "Phone",
+                "placeholder_value": "{{response.data[0].phone}}",
+                "priority": 5,
+                "enabled": true,
+                "is_field_new": false
+              },
+              {
+                "key": "date_created",
+                "label": "Date Created",
+                "placeholder_value": "{{response.data[0].date_created}}",
+                "priority": 6,
+                "enabled": true,
+                "is_field_new": false
+              }
+            ]
+          }
+        },
+        "external_reference_required": false,
+        "is_card_new": false
+      }
+    ],
+    "forms": []
+  },
+  "base_url_required": true,
+  "variables_config": [
+    {
+      "type": "text",
+      "name": "storeHash",
+      "label": "Store Hash",
+      "placeholder": "abc123def",
+      "tool_tip_title": "Enter your BigCommerce store hash. This can be found in your store's API Path or store URL.",
+      "is_required": true
+    }
+  ],
+  "version": 1
+}
